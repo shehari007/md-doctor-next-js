@@ -5,13 +5,13 @@
 export const siteConfig = {
   name: "MD Doctor",
   author: "Muhammad Sheharyar Butt",
-  authorHandle: "shehariyar",
-  authorUrl: "https://github.com/shehariyar",
-  repoUrl: "https://github.com/shehariyar/md-doctor-next-js",
+  authorHandle: "shehari007",
+  authorUrl: "https://github.com/shehari007",
+  repoUrl: "https://github.com/shehari007/md-doctor-next-js",
   email: "shehariyar@gmail.com",
   markdownGuideUrl: "https://www.markdownguide.org/basic-syntax/",
   // Public deployment URL, used for canonical/OG/sitemap. Override with the
   // NEXT_PUBLIC_SITE_URL env var when deploying.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://md-doctor.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mddoctor.msyb.dev",
   year: 2026,
 } as const;
