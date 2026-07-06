@@ -1,0 +1,81 @@
+"use client";
+
+import { Box, Divider, IconButton, Paper, Tooltip } from "@mui/material";
+import { motion } from "motion/react";
+import { useTranslations } from "next-intl";
+import FormatBoldRounded from "@mui/icons-material/FormatBoldRounded";
+import FormatItalicRounded from "@mui/icons-material/FormatItalicRounded";
+import StrikethroughSRounded from "@mui/icons-material/StrikethroughSRounded";
+import CodeRounded from "@mui/icons-material/CodeRounded";
+import FormatQuoteRounded from "@mui/icons-material/FormatQuoteRounded";
+import LinkRounded from "@mui/icons-material/LinkRounded";
+import type { EditorAction } from "@/lib/editor/commands";
+
+interface Props {
+  position: { top: number; left: number };
+  onAction: (action: EditorAction) => void;
+  onLink: () => void;
+}
+
+export default function BubbleToolbar({ position, onAction, onLink }: Props) {
+  const t = useTranslations("editor.toolbar");
+
+  const btn = (title: string, icon: React.ReactNode, handler: () => void) => (
+    <Tooltip title={title} disableInteractive>
+      <IconButton
+        size="small"
+        onMouseDown={(e) => {
+          e.preventDefault();
+          handler();
+        }}
+        sx={{ color: "inherit" }}
+      >
+        {icon}
+      </IconButton>
+    </Tooltip>
+  );
+
+  return (
+    <Box
+      component={motion.div}
+      initial={{ opacity: 0, y: 6, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 4, scale: 0.96 }}
+      transition={{ duration: 0.13 }}
+      sx={{
+        position: "absolute",
+        top: position.top,
+        left: position.left,
+        transform: "translateX(-50%)",
+        zIndex: 25,
+        pointerEvents: "auto",
+      }}
+    >
+      <Paper
+        elevation={8}
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          px: 0.4,
+          py: 0.2,
+          borderRadius: 2,
+          border: "1px solid",
+          borderColor: "divider",
+          bgcolor: (theme) =>
+            theme.palette.mode === "light" ? "#1a1c2e" : "#1e2136",
+          color: "#fff",
+        }}
+      >
+        {btn(t("bold"), <FormatBoldRounded fontSize="small" />, () => onAction("bold"))}
+        {btn(t("italic"), <FormatItalicRounded fontSize="small" />, () => onAction("italic"))}
+        {btn(t("strikethrough"), <StrikethroughSRounded fontSize="small" />, () =>
+          onAction("strike"),
+        )}
+        {btn(t("code"), <CodeRounded fontSize="small" />, () => onAction("code"))}
+        <Divider orientation="vertical" flexItem sx={{ mx: 0.3, borderColor: "rgba(255,255,255,0.15)" }} />
+        {btn(t("quote"), <FormatQuoteRounded fontSize="small" />, () => onAction("quote"))}
+        {btn(t("link"), <LinkRounded fontSize="small" />, onLink)}
+      </Paper>
+    </Box>
+  );
+}

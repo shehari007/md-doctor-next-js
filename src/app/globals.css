@@ -1,0 +1,159 @@
+:root {
+  --md-radius: 14px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Let long math / tables scroll instead of breaking the layout. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   RTL icon spacing. MUI hard-codes physical left/right margins on the icons
+   inside buttons and chips, and we intentionally don't use stylis-plugin-rtl,
+   so those gaps don't flip on their own. Mirror them here. The `html[dir]`
+   selector outranks Emotion's generated class, so these reliably win.
+--------------------------------------------------------------------------- */
+html[dir="rtl"] .MuiButton-startIcon {
+  margin-left: 8px;
+  margin-right: -4px;
+}
+html[dir="rtl"] .MuiButton-endIcon {
+  margin-right: 8px;
+  margin-left: -4px;
+}
+html[dir="rtl"] .MuiChip-icon {
+  margin-right: 5px;
+  margin-left: -6px;
+}
+html[dir="rtl"] .MuiChip-deleteIcon {
+  margin-right: -6px;
+  margin-left: 5px;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Syntax highlighting (highlight.js token classes) — theme aware.
+   Colours follow the GitHub light / dark palettes.
+--------------------------------------------------------------------------- */
+.hljs {
+  display: block;
+  overflow-x: auto;
+  color: #1f2328;
+  background: transparent;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #6e7781;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-doctag,
+.hljs-formula {
+  color: #cf222e;
+}
+.hljs-string,
+.hljs-meta .hljs-string,
+.hljs-regexp {
+  color: #0a3069;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-attr,
+.hljs-attribute {
+  color: #0550ae;
+}
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.function_,
+.hljs-section,
+.hljs-name {
+  color: #8250df;
+}
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-type,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link {
+  color: #953800;
+}
+.hljs-tag {
+  color: #116329;
+}
+.hljs-emphasis {
+  font-style: italic;
+}
+.hljs-strong {
+  font-weight: 700;
+}
+
+[data-theme="dark"] .hljs {
+  color: #e6edf3;
+}
+[data-theme="dark"] .hljs-comment,
+[data-theme="dark"] .hljs-quote {
+  color: #8b949e;
+}
+[data-theme="dark"] .hljs-keyword,
+[data-theme="dark"] .hljs-selector-tag,
+[data-theme="dark"] .hljs-doctag,
+[data-theme="dark"] .hljs-formula {
+  color: #ff7b72;
+}
+[data-theme="dark"] .hljs-string,
+[data-theme="dark"] .hljs-meta .hljs-string,
+[data-theme="dark"] .hljs-regexp {
+  color: #a5d6ff;
+}
+[data-theme="dark"] .hljs-number,
+[data-theme="dark"] .hljs-literal,
+[data-theme="dark"] .hljs-variable,
+[data-theme="dark"] .hljs-template-variable,
+[data-theme="dark"] .hljs-attr,
+[data-theme="dark"] .hljs-attribute {
+  color: #79c0ff;
+}
+[data-theme="dark"] .hljs-title,
+[data-theme="dark"] .hljs-title.class_,
+[data-theme="dark"] .hljs-title.function_,
+[data-theme="dark"] .hljs-section,
+[data-theme="dark"] .hljs-name {
+  color: #d2a8ff;
+}
+[data-theme="dark"] .hljs-built_in,
+[data-theme="dark"] .hljs-builtin-name,
+[data-theme="dark"] .hljs-type,
+[data-theme="dark"] .hljs-symbol,
+[data-theme="dark"] .hljs-bullet,
+[data-theme="dark"] .hljs-link {
+  color: #ffa657;
+}
+[data-theme="dark"] .hljs-tag {
+  color: #7ee787;
+}
+
+/* Print: only the exported document should appear on the page. */
+@media print {
+  .md-no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
