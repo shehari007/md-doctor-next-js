@@ -101,7 +101,13 @@ export default function Footer() {
           sx={{
             display: "grid",
             gap: { xs: 4, md: 3 },
-            gridTemplateColumns: { xs: "1fr", sm: "1.6fr 1fr 1fr 1fr" },
+            // minmax(0, …) lets tracks shrink below min-content so long
+            // localized labels can't force horizontal page overflow.
+            gridTemplateColumns: {
+              xs: "1fr",
+              sm: "repeat(2, minmax(0, 1fr))",
+              md: "1.6fr repeat(3, minmax(0, 1fr))",
+            },
           }}
         >
           <Box sx={{ maxWidth: 320 }}>

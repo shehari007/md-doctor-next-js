@@ -80,6 +80,7 @@ export default function MarkdownEditor() {
   const locale = useLocale();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isPhone = useMediaQuery(theme.breakpoints.down("sm"));
   const { consent, ready, ensureConsent, openPrompt, deny, clearAll } = useStorage();
 
   const starter = useMemo(() => getStarterDoc(locale), [locale]);
@@ -305,6 +306,8 @@ export default function MarkdownEditor() {
     <Box
       sx={{
         position: fullscreen ? "fixed" : "relative",
+        // inset: 0 alone sizes the fullscreen box; a fixed 100dvh height would
+        // ignore keyboard-driven viewport resizes and jump with the URL bar.
         inset: fullscreen ? 0 : "auto",
         zIndex: fullscreen ? (theme) => theme.zIndex.modal + 1 : "auto",
         flex: 1,
@@ -312,13 +315,13 @@ export default function MarkdownEditor() {
         display: "flex",
         flexDirection: "column",
         bgcolor: "background.default",
-        height: fullscreen ? "100dvh" : "auto",
       }}
     >
       {/* Top action strip */}
       <Stack
         direction="row"
-        spacing={1}
+        useFlexGap
+        spacing={{ xs: 0.5, sm: 1 }}
         className="md-no-print"
         sx={{
           alignItems: "center",
@@ -340,27 +343,29 @@ export default function MarkdownEditor() {
           </Typography>
         </Box>
 
-        {!isMobile && saveChip()}
+        {/* CSS-gated (not isMobile) so the server-rendered HTML is already
+            correct on phones — no desktop flash before hydration. */}
+        <Box sx={{ display: { xs: "none", md: "flex" } }}>{saveChip()}</Box>
 
         <ToggleButtonGroup
           exclusive
           size="small"
           value={effectiveMode}
           onChange={(_, v) => v && setViewMode(v)}
-          sx={{ display: { xs: "none", sm: "flex" } }}
         >
           <ToggleButton value="editor">
             <Tooltip title={t("viewEditor")}>
               <EditNoteRounded fontSize="small" />
             </Tooltip>
           </ToggleButton>
-          {!isMobile && (
-            <ToggleButton value="split">
-              <Tooltip title={t("viewSplit")}>
-                <VerticalSplitRounded fontSize="small" />
-              </Tooltip>
-            </ToggleButton>
-          )}
+          <ToggleButton
+            value="split"
+            sx={{ display: { xs: "none", md: "inline-flex" } }}
+          >
+            <Tooltip title={t("viewSplit")}>
+              <VerticalSplitRounded fontSize="small" />
+            </Tooltip>
+          </ToggleButton>
           <ToggleButton value="preview">
             <Tooltip title={t("viewPreview")}>
               <VisibilityRounded fontSize="small" />
@@ -419,7 +424,11 @@ export default function MarkdownEditor() {
               minWidth: 0,
               display: "flex",
               flexDirection: "column",
-              borderInlineEnd: showPreview ? "1px solid" : "none",
+              // Panes never sit side by side below md, so no divider there.
+              borderInlineEnd: {
+                xs: "none",
+                md: showPreview ? "1px solid" : "none",
+              },
               borderColor: "divider",
             }}
           >
@@ -433,11 +442,16 @@ export default function MarkdownEditor() {
           </Box>
         )}
 
-        {/* Preview stays mounted (even when hidden) so exports always work. */}
+        {/* Preview stays mounted (even when hidden) so exports always work.
+            Split-mode visibility is CSS-gated so server HTML is correct on
+            phones (split collapses to editor-only below md). */}
         <Box
           sx={{
             flex: showPreview ? "1 1 50%" : "0 0 0",
-            display: showPreview ? "block" : "none",
+            display: {
+              xs: viewMode === "preview" ? "block" : "none",
+              md: showPreview ? "block" : "none",
+            },
             minWidth: 0,
             overflowY: "auto",
             px: { xs: 2.5, md: 4 },
@@ -451,12 +465,14 @@ export default function MarkdownEditor() {
       {/* Status bar */}
       <Stack
         direction="row"
-        spacing={2}
+        useFlexGap
         className="md-no-print"
         sx={{
           alignItems: "center",
           flexWrap: "wrap",
-          px: 2,
+          columnGap: { xs: 1.5, sm: 2 },
+          rowGap: 0.5,
+          px: { xs: 1.5, sm: 2 },
           py: 0.6,
           borderTop: "1px solid",
           borderColor: "divider",
@@ -466,11 +482,16 @@ export default function MarkdownEditor() {
         }}
       >
         <span>{stats.words} {t("words")}</span>
-        <span>{stats.characters} {t("characters")}</span>
-        <span>{stats.lines} {t("lines")}</span>
+        {/* Keep the status bar to a single row on phones. */}
+        <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+          {stats.characters} {t("characters")}
+        </Box>
+        <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+          {stats.lines} {t("lines")}
+        </Box>
         <span>{t("readingTime", { minutes: stats.readingMinutes })}</span>
         <Box sx={{ flex: 1 }} />
-        {isMobile && saveChip()}
+        <Box sx={{ display: { xs: "flex", md: "none" } }}>{saveChip()}</Box>
       </Stack>
 
       {/* Export menu */}
@@ -535,6 +556,27 @@ export default function MarkdownEditor() {
           >
             <ListItemIcon><CloudDoneRounded fontSize="small" /></ListItemIcon>
             <ListItemText>{t("saveNow")}</ListItemText>
+          </MenuItem>
+        )}
+        {/* Fullscreen lives here on phones — the strip button is hidden on xs.
+            Rendered conditionally (not display:none): MenuList arrow-key
+            navigation would try to focus a CSS-hidden item and get stuck.
+            The menu only exists post-interaction, so no SSR concern. */}
+        {isPhone && (
+          <MenuItem
+            onClick={() => {
+              setSettingsAnchor(null);
+              setFullscreen((f) => !f);
+            }}
+          >
+            <ListItemIcon>
+              {fullscreen ? (
+                <FullscreenExitRounded fontSize="small" />
+              ) : (
+                <FullscreenRounded fontSize="small" />
+              )}
+            </ListItemIcon>
+            <ListItemText>{t("fullscreen")}</ListItemText>
           </MenuItem>
         )}
         <Divider />

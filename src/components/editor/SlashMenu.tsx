@@ -165,7 +165,8 @@ export function filterSlashItems(items: SlashItem[], query: string): SlashItem[]
 interface MenuProps {
   items: SlashItem[];
   activeIndex: number;
-  position: { top: number; left: number };
+  /* Anchored either below the caret (top) or above it (bottom). */
+  position: { top: number | null; bottom: number | null; left: number };
   onHover: (index: number) => void;
   onSelect: (item: SlashItem) => void;
 }
@@ -195,7 +196,8 @@ export default function SlashMenu({
       transition={{ duration: 0.14 }}
       sx={{
         position: "absolute",
-        top: position.top,
+        top: position.top ?? "auto",
+        bottom: position.bottom ?? "auto",
         left: position.left,
         zIndex: 30,
         width: 300,

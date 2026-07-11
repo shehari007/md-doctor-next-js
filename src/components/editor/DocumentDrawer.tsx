@@ -129,7 +129,10 @@ export default function DocumentDrawer({
                     border: "1px solid",
                     borderColor: active ? "primary.main" : "transparent",
                     bgcolor: active ? "action.selected" : "transparent",
-                    "&:hover": { bgcolor: "action.hover" },
+                    // Hover-gated so taps don't leave a sticky highlight.
+                    "@media (hover: hover)": {
+                      "&:hover": { bgcolor: "action.hover" },
+                    },
                   }}
                 >
                   <DescriptionRounded
@@ -154,7 +157,13 @@ export default function DocumentDrawer({
                         e.stopPropagation();
                         setPendingDelete(doc);
                       }}
-                      sx={{ color: "text.disabled", "&:hover": { color: "error.main" } }}
+                      sx={{
+                        color: "text.disabled",
+                        "&:hover": { color: "error.main" },
+                        // No hover on touch — show the destructive color so
+                        // the button doesn't look disabled.
+                        "@media (pointer: coarse)": { color: "error.main" },
+                      }}
                     >
                       <DeleteOutlineRounded fontSize="small" />
                     </IconButton>

@@ -8,7 +8,7 @@ import {
   useState,
   type RefObject,
 } from "react";
-import { Box, useTheme } from "@mui/material";
+import { Box, useMediaQuery, useTheme } from "@mui/material";
 import { AnimatePresence } from "motion/react";
 import { useTranslations } from "next-intl";
 import { runAction, type EditorAction } from "@/lib/editor/commands";
@@ -28,7 +28,8 @@ interface SlashState {
   open: boolean;
   query: string;
   start: number;
-  top: number;
+  top: number | null;
+  bottom: number | null;
   left: number;
 }
 
@@ -60,7 +61,13 @@ export default function EditorTextArea({
 }) {
   const t = useTranslations("editor");
   const slashItems = useSlashItems();
-  const { direction } = useTheme();
+  const theme = useTheme();
+  const { direction } = theme;
+  // On touch devices the OS shows its own selection handles + callout menu;
+  // our bubble toolbar fights it, so we only offer the bubble to fine pointers.
+  const coarsePointer = useMediaQuery("(pointer: coarse)");
+  // The gutter is CSS-hidden on xs; skip its per-line measurement there too.
+  const showGutter = useMediaQuery(theme.breakpoints.up("sm"));
 
   const containerRef = useRef<HTMLDivElement>(null);
   const mirrorRef = useRef<HTMLDivElement>(null);
@@ -76,6 +83,7 @@ export default function EditorTextArea({
     query: "",
     start: 0,
     top: 0,
+    bottom: null,
     left: 0,
   });
   const [activeIndex, setActiveIndex] = useState(0);
@@ -87,7 +95,7 @@ export default function EditorTextArea({
   const measure = useCallback(() => {
     const ta = textareaRef.current;
     const mirror = mirrorRef.current;
-    if (!ta || !mirror) return;
+    if (!ta || !mirror || !showGutter) return;
     const cs = getComputedStyle(ta);
     const lh = parseFloat(cs.lineHeight) || 24;
     setLineHeightPx(lh);
@@ -109,7 +117,7 @@ export default function EditorTextArea({
       (c) => (c as HTMLElement).offsetHeight,
     );
     setLineHeights(heights);
-  }, [value, textareaRef]);
+  }, [value, textareaRef, showGutter]);
 
   useLayoutEffect(() => {
     const id = requestAnimationFrame(measure);
@@ -150,16 +158,35 @@ export default function EditorTextArea({
         const start = selectionStart - m[1].length - 1;
         const coords = getCaretCoordinates(ta, start);
         const MENU_W = 300;
+        const MENU_H = 330; // upper bound incl. hint header
         // In RTL the menu should grow leftwards from the caret (right edge at
         // the caret); in LTR it grows rightwards.
         let menuLeft = coords.left - ta.scrollLeft;
         if (direction === "rtl") menuLeft -= MENU_W;
         menuLeft = Math.max(8, Math.min(menuLeft, ta.clientWidth - MENU_W - 8));
+        // Open above the caret when the menu wouldn't fit below (small screens,
+        // caret near the bottom, on-screen keyboard) but does fit above. iOS
+        // overlays the keyboard without resizing the layout, so also cap the
+        // visible height by the visual viewport.
+        const caretTop = coords.top - ta.scrollTop;
+        const below = caretTop + coords.height + 6;
+        let visibleH = ta.clientHeight;
+        const vv = window.visualViewport;
+        if (vv) {
+          const rect = ta.getBoundingClientRect();
+          visibleH = Math.min(visibleH, vv.offsetTop + vv.height - rect.top);
+        }
+        // If neither side fully fits (tiny visual viewport), pick the roomier
+        // side — a partially clipped menu above beats one hidden under the
+        // keyboard below.
+        const spaceBelow = visibleH - below;
+        const openAbove = spaceBelow < MENU_H && caretTop - 6 > spaceBelow;
         setSlash({
           open: true,
           query: m[1],
           start,
-          top: coords.top - ta.scrollTop + coords.height + 6,
+          top: openAbove ? null : below,
+          bottom: openAbove ? ta.clientHeight - caretTop + 6 : null,
           left: menuLeft,
         });
         if (slashQueryRef.current !== m[1]) {
@@ -173,8 +200,8 @@ export default function EditorTextArea({
     slashQueryRef.current = null;
     setSlash((s) => (s.open ? { ...s, open: false } : s));
 
-    // Bubble toolbar on a non-empty selection.
-    if (selectionEnd > selectionStart) {
+    // Bubble toolbar on a non-empty selection (fine pointers only).
+    if (selectionEnd > selectionStart && !coarsePointer) {
       const startC = getCaretCoordinates(ta, selectionStart);
       const endC = getCaretCoordinates(ta, selectionEnd);
       const sameLine = Math.abs(startC.top - endC.top) < 2;
@@ -183,15 +210,21 @@ export default function EditorTextArea({
         : startC.left;
       let top = startC.top - ta.scrollTop - 46;
       if (top < 4) top = endC.top - ta.scrollTop + endC.height + 8;
+      // The bubble is centered on `left`, so clamp by its half-width to keep
+      // it fully inside the pane.
+      const BUBBLE_HALF = 115;
       setBubble({
         open: true,
         top,
-        left: Math.max(60, Math.min(left - ta.scrollLeft, ta.clientWidth - 40)),
+        left: Math.max(
+          BUBBLE_HALF + 8,
+          Math.min(left - ta.scrollLeft, ta.clientWidth - BUBBLE_HALF - 8),
+        ),
       });
     } else {
       setBubble((b) => (b.open ? { ...b, open: false } : b));
     }
-  }, [textareaRef, direction]);
+  }, [textareaRef, direction, coarsePointer]);
 
   /* ------------------------------------------------------------- handlers */
   const applyAction = useCallback(
@@ -319,16 +352,23 @@ export default function EditorTextArea({
     if (activeIndex >= filtered.length) setActiveIndex(0);
   }, [filtered.length, activeIndex]);
 
+  // If the pointer type flips to coarse (2-in-1 entering tablet mode), close
+  // any bubble left open — detectContext only runs on the next textarea event.
+  useEffect(() => {
+    if (coarsePointer) setBubble((b) => (b.open ? { ...b, open: false } : b));
+  }, [coarsePointer]);
+
   return (
     <Box
       ref={containerRef}
       sx={{ position: "relative", flex: 1, minHeight: 0, display: "flex" }}
     >
-      {/* Line-number gutter */}
+      {/* Line-number gutter — hidden on phones where width is scarce. */}
       <Box
         sx={{
           width: 52,
           flexShrink: 0,
+          display: { xs: "none", sm: "block" },
           overflow: "hidden",
           borderInlineEnd: "1px solid",
           borderColor: "divider",
@@ -367,6 +407,11 @@ export default function EditorTextArea({
           ref={textareaRef}
           value={value}
           spellCheck={false}
+          // Mobile keyboards must not "help" with Markdown source: no
+          // auto-capitalized list items, no autocorrected slash commands.
+          autoCapitalize="none"
+          autoCorrect="off"
+          autoComplete="off"
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           onScroll={syncScroll}
@@ -386,7 +431,9 @@ export default function EditorTextArea({
             background: "transparent",
             color: "text.primary",
             fontFamily: EDITOR_FONT,
-            fontSize: "0.95rem",
+            // Never below 16px on small screens — iOS Safari auto-zooms the
+            // page when focusing an input with a smaller font.
+            fontSize: { xs: 16, md: "0.95rem" },
             lineHeight: 1.7,
             p: `${PAD}px`,
             boxSizing: "border-box",
@@ -420,7 +467,7 @@ export default function EditorTextArea({
               key="slash"
               items={filtered}
               activeIndex={activeIndex}
-              position={{ top: slash.top, left: slash.left }}
+              position={{ top: slash.top, bottom: slash.bottom, left: slash.left }}
               onHover={setActiveIndex}
               onSelect={selectSlashItem}
             />

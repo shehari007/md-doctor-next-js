@@ -72,7 +72,7 @@ function HeadingButton({
         onMouseDown={(e) => e.preventDefault()}
         sx={{
           borderRadius: 1.5,
-          width: 34,
+          minWidth: 34,
           color: "text.secondary",
           "&:hover": { color: "text.primary" },
         }}
@@ -105,6 +105,11 @@ export default function EditorToolbar({ onAction, onLink, onImage }: Props) {
             ? "rgba(255,255,255,0.6)"
             : "rgba(255,255,255,0.02)",
         overflowX: "auto",
+        // Swipe-scrollable strip on touch: no scrollbar, and don't let the
+        // swipe bubble into browser back/forward navigation.
+        overscrollBehaviorX: "contain",
+        scrollbarWidth: "none",
+        "&::-webkit-scrollbar": { display: "none" },
       }}
     >
       <Stack direction="row" spacing={0.2} sx={{ width: "max-content", alignItems: "center" }}>

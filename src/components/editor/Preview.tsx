@@ -137,6 +137,18 @@ const markdownSx: SxProps<Theme> = {
         : "rgba(255,255,255,0.02)",
   },
   "& .katex-display": { my: 2.5 },
+  // Long inline math can't wrap; let the formula itself scroll instead of
+  // making the whole preview pane horizontally pannable on phones.
+  "& :not(.katex-display) > .katex": {
+    display: "inline-block",
+    maxWidth: "100%",
+    overflowX: "auto",
+    overflowY: "hidden",
+    // Room for a classic horizontal scrollbar so it doesn't clip descenders
+    // (same trick as .katex-display in globals.css).
+    paddingBlock: "2px",
+    verticalAlign: "middle",
+  },
 };
 
 type CodeProps = ComponentPropsWithoutRef<"code"> & { node?: unknown };

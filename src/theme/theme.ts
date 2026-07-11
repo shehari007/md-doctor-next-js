@@ -133,9 +133,21 @@ export function getTheme(mode: ColorMode, direction: Direction): Theme {
       MuiChip: {
         styleOverrides: { root: { fontWeight: 600 } },
       },
+      // Small buttons are ~30px — below comfortable touch size. Grow their
+      // padding on touch-primary devices so targets reach ~40px.
+      MuiIconButton: {
+        styleOverrides: {
+          sizeSmall: {
+            "@media (pointer: coarse)": { padding: 10 },
+          },
+        },
+      },
       MuiToggleButton: {
         styleOverrides: {
           root: { textTransform: "none", fontWeight: 600, border: "none" },
+          sizeSmall: {
+            "@media (pointer: coarse)": { padding: 10 },
+          },
         },
       },
       MuiTextField: { defaultProps: { variant: "outlined" } },

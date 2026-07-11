@@ -38,6 +38,10 @@ export default function BubbleToolbar({ position, onAction, onLink }: Props) {
   return (
     <Box
       component={motion.div}
+      // Centering must live in Motion's managed transform — a static sx
+      // transform would be overwritten by the animated y/scale values.
+      // style.x composes with every variant, so it's declared once here.
+      style={{ x: "-50%" }}
       initial={{ opacity: 0, y: 6, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 4, scale: 0.96 }}
@@ -46,7 +50,6 @@ export default function BubbleToolbar({ position, onAction, onLink }: Props) {
         position: "absolute",
         top: position.top,
         left: position.left,
-        transform: "translateX(-50%)",
         zIndex: 25,
         pointerEvents: "auto",
       }}
