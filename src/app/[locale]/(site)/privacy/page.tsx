@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import LegalPage from "@/components/marketing/LegalPage";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export async function generateMetadata({
   params,
@@ -8,8 +11,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "nav" });
-  return { title: t("privacy") };
+  return buildPageMetadata(locale, "privacy");
 }
 
 export default async function PrivacyPage({
@@ -19,5 +21,10 @@ export default async function PrivacyPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <LegalPage namespace="privacy" sectionCount={5} />;
+  return (
+    <>
+      <JsonLd data={await breadcrumbJsonLd(locale, "privacy")} />
+      <LegalPage namespace="privacy" sectionCount={5} />
+    </>
+  );
 }

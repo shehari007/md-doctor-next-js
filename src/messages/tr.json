@@ -4,6 +4,14 @@
     "tagline": "Profesyonel Markdown çalışma alanı",
     "description": "Tarayıcınızda güzel Markdown yazın, düzenleyin ve cilalayın. Canlı önizleme, imleç hızlı işlemleri, matematik, diyagramlar ve tek tıkla Markdown, HTML ve PDF'e aktarım. Ücretsiz, açık kaynak ve tamamen çevrimdışı."
   },
+  "seo": {
+    "home": "Canlı önizlemeli ücretsiz çevrimiçi Markdown düzenleyici. Doğrudan tarayıcınızda Markdown yazın, biçimlendirin ve HTML ya da PDF olarak dışa aktarın — hesap yok, yükleme yok, çevrimdışı çalışır.",
+    "editor": "Ücretsiz Markdown düzenleyiciyi açın: yan yana canlı önizleme, araç çubuğu ve eğik çizgi komutları, tablolar, LaTeX matematik, Mermaid diyagramları ve tek tıkla .md, HTML veya PDF dışa aktarımı. Belgeleriniz cihazınızda kalır.",
+    "about": "MD Doctor nedir, neden geliştirildi ve arkasındaki açık kaynak teknolojiler — Next.js, React ve MUI; her belge tarayıcınızda yerel olarak saklanır.",
+    "privacy": "MD Doctor belgelerinizi kendi tarayıcınızda saklar ve sunucuya hiçbir şey göndermez. Nelerin toplanıp nelerin toplanmadığını okuyun.",
+    "terms": "MD Doctor kullanım koşulları — MIT lisanslı, ücretsiz, hesap gerektirmeyen ve veri toplamayan, olduğu gibi sunulan bir Markdown düzenleyici.",
+    "contact": "MD Doctor hakkında iletişime geçin: hata bildirin, özellik önerin veya geliştiriciye e-posta ya da GitHub üzerinden ulaşın."
+  },
   "nav": {
     "home": "Ana Sayfa",
     "editor": "Düzenleyici",

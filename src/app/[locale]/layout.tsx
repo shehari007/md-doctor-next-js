@@ -15,6 +15,7 @@ import type { ColorMode } from "@/theme/theme";
 import ThemeRegistry from "@/theme/ThemeRegistry";
 import { StorageProvider } from "@/lib/storage/StorageProvider";
 import { siteConfig } from "@/lib/config";
+import { BASE_URL } from "@/lib/seo";
 import Header from "@/components/layout/Header";
 
 export function generateStaticParams() {
@@ -24,13 +25,16 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Tints the mobile browser chrome and the installed PWA title bar.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f6fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0c16" },
+  ],
+  colorScheme: "dark light",
   // Ask the browser to resize the layout viewport when the on-screen keyboard
   // opens (Android/Chromium) so the editor toolbars stay visible while typing.
   interactiveWidget: "resizes-content",
 };
-
-const ICON_SVG =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236d5efc'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E";
 
 export async function generateMetadata({
   params,
@@ -41,21 +45,16 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "meta" });
 
   const title = `${t("title")} · ${t("tagline")}`;
-  const description = t("description");
-
-  // hreflang alternates for every supported locale.
-  const languages = Object.fromEntries(
-    routing.locales.map((l) => [l, `/${l}`]),
-  );
 
   return {
-    metadataBase: new URL(siteConfig.url),
+    metadataBase: new URL(BASE_URL),
     title: { default: title, template: `%s · ${t("title")}` },
-    description,
+    description: t("description"),
     applicationName: t("title"),
     authors: [{ name: siteConfig.author, url: siteConfig.authorUrl }],
     creator: siteConfig.author,
     publisher: siteConfig.author,
+    category: "productivity",
     keywords: [
       "markdown",
       "markdown editor",
@@ -68,30 +67,34 @@ export async function generateMetadata({
       "next.js",
       "open source",
     ],
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { ...languages, "x-default": "/en" },
-    },
+    // NOTE: `alternates` is deliberately NOT set here. Next merges metadata
+    // shallowly, so a canonical declared on the layout is inherited by every
+    // page that does not set its own — which previously made /en/about,
+    // /en/editor and the rest all canonicalise to /en, telling Google they were
+    // duplicates of the homepage. Each page now declares its own self-
+    // referencing canonical via buildPageMetadata(); a page that forgets is
+    // better off with no canonical than with a wrong one.
     openGraph: {
       type: "website",
       siteName: t("title"),
-      title,
-      description,
-      url: `/${locale}`,
       locale,
       alternateLocale: routing.locales.filter((l) => l !== locale),
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
+    twitter: { card: "summary_large_image" },
     robots: {
       index: true,
       follow: true,
-      googleBot: { index: true, follow: true, "max-image-preview": "large" },
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
-    icons: { icon: [{ url: ICON_SVG }], apple: [{ url: ICON_SVG }] },
+    // Icons come from the file conventions in src/app: icon.svg, apple-icon.tsx
+    // and the web manifest. A crawlable URL is required — Google ignores
+    // favicons declared as `data:` URIs, which is what this used to ship.
   };
 }
 

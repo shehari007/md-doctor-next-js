@@ -4,6 +4,14 @@
     "tagline": "The professional Markdown workspace",
     "description": "Write, edit and polish beautiful Markdown in your browser. Live preview, cursor quick-actions, math, diagrams, and one-click export to Markdown, HTML and PDF. Free, open source and fully offline."
   },
+  "seo": {
+    "home": "A free online Markdown editor with live preview. Write, format and export Markdown to HTML or PDF straight from your browser — no account, no upload, works offline.",
+    "editor": "Open the free Markdown editor: live side-by-side preview, toolbar and slash commands, tables, LaTeX math, Mermaid diagrams, and one-click export to .md, HTML or PDF. Your documents stay on your device.",
+    "about": "What MD Doctor is, why it was built, and the open-source stack behind it — Next.js, React and MUI, with every document stored locally in your browser.",
+    "privacy": "MD Doctor stores your documents in your own browser and sends nothing to a server. Read exactly what is and is not collected.",
+    "terms": "The terms of use for MD Doctor — an MIT-licensed, free Markdown editor provided as-is with no account and no data collection.",
+    "contact": "Get in touch about MD Doctor: report a bug, request a feature, or reach the maintainer by email or on GitHub."
+  },
   "nav": {
     "home": "Home",
     "editor": "Editor",

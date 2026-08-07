@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import ContactContent from "@/components/marketing/ContactContent";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildPageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export async function generateMetadata({
   params,
@@ -8,8 +11,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "nav" });
-  return { title: t("contact") };
+  return buildPageMetadata(locale, "contact");
 }
 
 export default async function ContactPage({
@@ -19,5 +21,10 @@ export default async function ContactPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <ContactContent />;
+  return (
+    <>
+      <JsonLd data={await breadcrumbJsonLd(locale, "contact")} />
+      <ContactContent />
+    </>
+  );
 }
