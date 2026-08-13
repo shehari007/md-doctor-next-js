@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import { siteConfig } from "@/lib/config";
+import { radii } from "@/theme/theme";
 import PageHero from "./PageHero";
 
 const STACK = [
@@ -62,7 +63,7 @@ export default function AboutContent() {
           sx={{
             mt: 5,
             p: { xs: 3, md: 4 },
-            borderRadius: 3,
+            borderRadius: `${radii.card}px`,
             border: "1px solid",
             borderColor: "divider",
             display: "flex",

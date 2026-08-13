@@ -1,7 +1,7 @@
 "use client";
 
 import { Box, Paper, Stack, Typography } from "@mui/material";
-import { brandGradient } from "@/theme/theme";
+import { brandGradient, radii } from "@/theme/theme";
 
 const mono =
   '"SFMono-Regular", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace';
@@ -15,7 +15,7 @@ export default function EditorShowcase() {
     <Paper
       elevation={0}
       sx={{
-        borderRadius: 4,
+        borderRadius: `${radii.surface}px`,
         overflow: "hidden",
         border: "1px solid",
         borderColor: "divider",
@@ -49,7 +49,7 @@ export default function EditorShowcase() {
           sx={{
             px: 1.6,
             py: 0.4,
-            borderRadius: 5,
+            borderRadius: "6px",
             fontSize: "0.72rem",
             fontWeight: 600,
             color: "text.secondary",
@@ -125,7 +125,7 @@ export default function EditorShowcase() {
           <Box
             sx={{
               p: 1.4,
-              borderRadius: 2,
+              borderRadius: `${radii.chip}px`,
               fontFamily: mono,
               fontSize: "0.78rem",
               border: "1px solid",

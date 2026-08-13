@@ -9,7 +9,7 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 import CheckCircleRounded from "@mui/icons-material/CheckCircleRounded";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/config";
-import { brandGradient } from "@/theme/theme";
+import { brandGradient, radii } from "@/theme/theme";
 import EditorShowcase from "./EditorShowcase";
 
 const MotionBox = motion.create(Box);
@@ -62,6 +62,7 @@ export default function Hero() {
               sx={{
                 px: 1,
                 fontWeight: 600,
+                borderRadius: `${radii.chip}px`,
                 border: "1px solid",
                 borderColor: "divider",
                 bgcolor: "background.paper",

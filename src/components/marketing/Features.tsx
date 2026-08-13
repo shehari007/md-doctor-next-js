@@ -10,6 +10,7 @@ import BoltRounded from "@mui/icons-material/BoltRounded";
 import ImportExportRounded from "@mui/icons-material/ImportExportRounded";
 import ShieldRounded from "@mui/icons-material/ShieldRounded";
 import TranslateRounded from "@mui/icons-material/TranslateRounded";
+import { radii } from "@/theme/theme";
 
 const MotionPaper = motion.create(Paper);
 
@@ -58,10 +59,10 @@ export default function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.45, delay: (i % 3) * 0.08 }}
-              whileHover={{ y: -6 }}
+              whileHover={{ y: -4 }}
               sx={{
                 p: 3,
-                borderRadius: 3,
+                borderRadius: `${radii.card}px`,
                 height: "100%",
                 border: "1px solid",
                 borderColor: "divider",
@@ -74,9 +75,9 @@ export default function Features() {
             >
               <Box
                 sx={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: 2.5,
+                  width: 48,
+                  height: 48,
+                  borderRadius: `${radii.control}px`,
                   display: "grid",
                   placeItems: "center",
                   color: "#fff",

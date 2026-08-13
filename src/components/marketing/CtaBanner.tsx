@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import { Link } from "@/i18n/navigation";
-import { brandGradient } from "@/theme/theme";
+import { brandGradient, radii } from "@/theme/theme";
 
 export default function CtaBanner() {
   const t = useTranslations("home");
@@ -21,7 +21,7 @@ export default function CtaBanner() {
         sx={{
           position: "relative",
           overflow: "hidden",
-          borderRadius: 5,
+          borderRadius: `${radii.surface}px`,
           px: { xs: 3, md: 8 },
           py: { xs: 6, md: 8 },
           textAlign: "center",

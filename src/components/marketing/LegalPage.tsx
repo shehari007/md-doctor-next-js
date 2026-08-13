@@ -3,6 +3,7 @@
 import { Box, Container, Paper, Stack, Typography } from "@mui/material";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
+import { radii } from "@/theme/theme";
 import PageHero from "./PageHero";
 
 type LegalNamespace = "privacy" | "terms";
@@ -33,7 +34,7 @@ export default function LegalPage({
               elevation={0}
               sx={{
                 p: { xs: 2.5, md: 3.5 },
-                borderRadius: 3,
+                borderRadius: `${radii.card}px`,
                 border: "1px solid",
                 borderColor: "divider",
               }}

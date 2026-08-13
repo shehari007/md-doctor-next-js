@@ -17,6 +17,7 @@ import SendRounded from "@mui/icons-material/SendRounded";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
 import { siteConfig } from "@/lib/config";
+import { radii } from "@/theme/theme";
 import PageHero from "./PageHero";
 
 export default function ContactContent() {
@@ -64,7 +65,7 @@ export default function ContactContent() {
           elevation={0}
           sx={{
             p: { xs: 2.5, md: 4 },
-            borderRadius: 3,
+            borderRadius: `${radii.card}px`,
             border: "1px solid",
             borderColor: "divider",
           }}
@@ -119,7 +120,7 @@ export default function ContactContent() {
               sx={{
                 flex: 1,
                 p: 2.5,
-                borderRadius: 3,
+                borderRadius: `${radii.card}px`,
                 border: "1px solid",
                 borderColor: "divider",
                 display: "flex",
@@ -135,7 +136,7 @@ export default function ContactContent() {
                 sx={{
                   width: 46,
                   height: 46,
-                  borderRadius: 2,
+                  borderRadius: `${radii.control}px`,
                   display: "grid",
                   placeItems: "center",
                   color: "#fff",

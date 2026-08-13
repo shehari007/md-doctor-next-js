@@ -9,6 +9,20 @@ export const brandGradient =
 export const brandGradientSoft =
   "linear-gradient(135deg, rgba(109,94,252,0.16) 0%, rgba(34,211,238,0.14) 100%)";
 
+// Explicit radius scale in px. `sx={{ borderRadius: n }}` multiplies by
+// shape.borderRadius, which makes large surfaces balloon to 40-70px; use these
+// on marketing surfaces so each radius is a deliberate value, not a multiple.
+export const radii = {
+  /** Large panels: CTA banner, showcase frame */
+  surface: 16,
+  /** Cards and content blocks */
+  card: 12,
+  /** Buttons, icon tiles, inputs */
+  control: 10,
+  /** Badges and small pills */
+  chip: 8,
+} as const;
+
 const arabicFallback = [
   '"Noto Naskh Arabic"',
   '"Segoe UI"',
@@ -99,7 +113,7 @@ export function getTheme(mode: ColorMode, direction: Direction): Theme {
         defaultProps: { disableElevation: true },
         styleOverrides: {
           root: ({ ownerState }) => ({
-            borderRadius: 12,
+            borderRadius: radii.control,
             paddingInline: 18,
             paddingBlock: 9,
             ...(ownerState.variant === "contained" && ownerState.color === "primary"
@@ -112,7 +126,7 @@ export function getTheme(mode: ColorMode, direction: Direction): Theme {
       MuiPaper: {
         styleOverrides: {
           root: { backgroundImage: "none" },
-          rounded: { borderRadius: 18 },
+          rounded: { borderRadius: radii.card },
         },
       },
       MuiAppBar: {
@@ -152,7 +166,7 @@ export function getTheme(mode: ColorMode, direction: Direction): Theme {
       },
       MuiTextField: { defaultProps: { variant: "outlined" } },
       MuiOutlinedInput: {
-        styleOverrides: { root: { borderRadius: 12 } },
+        styleOverrides: { root: { borderRadius: radii.control } },
       },
     },
   });
