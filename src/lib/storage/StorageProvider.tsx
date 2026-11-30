@@ -105,19 +105,18 @@ export function StorageProvider({ children }: { children: ReactNode }) {
         open={promptOpen}
         onClose={() => setPromptOpen(false)}
         maxWidth="xs"
-        slotProps={{ paper: { sx: { borderRadius: 3, p: 1 } } }}
+        slotProps={{ paper: { sx: { p: 1 } } }}
       >
         <Box sx={{ display: "flex", justifyContent: "center", pt: 3 }}>
           <Box
             sx={{
               width: 64,
               height: 64,
-              borderRadius: "50%",
+              borderRadius: "12px",
               display: "grid",
               placeItems: "center",
               bgcolor: "primary.main",
               color: "primary.contrastText",
-              boxShadow: "0 12px 30px -12px rgba(109,94,252,0.9)",
             }}
           >
             <CloudOffRoundedIcon fontSize="large" />

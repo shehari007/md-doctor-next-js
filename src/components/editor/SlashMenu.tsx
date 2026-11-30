@@ -207,7 +207,7 @@ export default function SlashMenu({
       <Paper
         elevation={10}
         sx={{
-          borderRadius: 2.5,
+          borderRadius: 1.5,
           border: "1px solid",
           borderColor: "divider",
           overflow: "hidden",
@@ -267,14 +267,7 @@ export default function SlashMenu({
                     placeItems: "center",
                     flexShrink: 0,
                     color: active ? "primary.main" : "text.secondary",
-                    bgcolor: (theme) =>
-                      active
-                        ? theme.palette.mode === "light"
-                          ? "rgba(109,94,252,0.12)"
-                          : "rgba(139,124,255,0.16)"
-                        : theme.palette.mode === "light"
-                          ? "rgba(24,27,52,0.05)"
-                          : "rgba(255,255,255,0.05)",
+                    bgcolor: active ? "var(--md-accent-soft)" : "var(--md-subtle)",
                   }}
                 >
                   {item.icon}

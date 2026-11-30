@@ -100,10 +100,7 @@ export default function EditorToolbar({ onAction, onLink, onImage }: Props) {
         py: 0.5,
         borderBottom: "1px solid",
         borderColor: "divider",
-        bgcolor: (theme) =>
-          theme.palette.mode === "light"
-            ? "rgba(255,255,255,0.6)"
-            : "rgba(255,255,255,0.02)",
+        bgcolor: "background.paper",
         overflowX: "auto",
         // Swipe-scrollable strip on touch: no scrollbar, and don't let the
         // swipe bubble into browser back/forward navigation.

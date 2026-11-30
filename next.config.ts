@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: `/:locale(${localeGroup})/llms.txt`,
+        destination: "/llms.txt",
+        permanent: true,
+      },
+      {
         source: `/:locale(${localeGroup})/manifest.webmanifest`,
         destination: "/manifest.webmanifest",
         permanent: true,
@@ -49,7 +54,7 @@ const nextConfig: NextConfig = {
         // Let the CDN and crawlers cache the feed for an hour while still
         // revalidating in the background; the default `max-age=0` makes every
         // crawl a full origin hit.
-        source: "/:file(sitemap.xml|robots.txt)",
+        source: "/:file(sitemap.xml|robots.txt|llms.txt)",
         headers: [
           {
             key: "Cache-Control",

@@ -1,66 +1,43 @@
-"use client";
+import type { ReactNode } from "react";
+import { Box, Container, Typography } from "@mui/material";
 
-import { Box, Container, Stack, Typography } from "@mui/material";
-import { motion } from "motion/react";
-import { brandGradient } from "@/theme/theme";
-
+/**
+ * Server Component: the opening block of every content page. Renders the
+ * page's single <h1>. The eyebrow reads like a file name (`about.md`), in
+ * keeping with the site being a rendered Markdown document.
+ */
 export default function PageHero({
   title,
   subtitle,
   eyebrow,
+  meta,
 }: {
   title: string;
   subtitle?: string;
   eyebrow?: string;
+  meta?: ReactNode;
 }) {
   return (
-    <Box sx={{ position: "relative", overflow: "hidden", pt: { xs: 6, md: 9 }, pb: { xs: 3, md: 4 } }}>
-      <Box
-        aria-hidden
-        sx={{
-          position: "absolute",
-          top: -140,
-          insetInlineStart: "50%",
-          transform: "translateX(-50%)",
-          width: 560,
-          height: 360,
-          background: "radial-gradient(circle at center, rgba(109,94,252,0.2), transparent 65%)",
-          filter: "blur(18px)",
-          pointerEvents: "none",
-        }}
-      />
-      <Container maxWidth="md" sx={{ position: "relative" }}>
-        <Stack
-          component={motion.div}
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          spacing={1.5}
-          sx={{ textAlign: "center", alignItems: "center" }}
-        >
-          {eyebrow && (
-            <Typography
-              variant="overline"
-              sx={{
-                fontWeight: 700,
-                letterSpacing: "0.14em",
-                background: brandGradient,
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              {eyebrow}
-            </Typography>
-          )}
-          <Typography variant="h2" sx={{ fontSize: { xs: "2.2rem", md: "3rem" } }}>
-            {title}
+    <Box component="header" sx={{ borderBottom: "1px solid", borderColor: "divider" }}>
+      <Container maxWidth="lg" sx={{ pt: { xs: 6, md: 9 }, pb: { xs: 5, md: 7 } }}>
+        {eyebrow && (
+          <Typography variant="overline" component="p" sx={{ color: "primary.main", mb: 2 }}>
+            {eyebrow}
           </Typography>
-          {subtitle && (
-            <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 400, maxWidth: 560 }}>
-              {subtitle}
-            </Typography>
-          )}
-        </Stack>
+        )}
+        <Typography variant="h1" sx={{ fontSize: { xs: "2.4rem", md: "3.5rem" }, maxWidth: 900 }}>
+          {title}
+        </Typography>
+        {subtitle && (
+          <Typography sx={{ mt: 2.5, maxWidth: 680, color: "text.secondary", fontSize: { xs: "1.05rem", md: "1.15rem" } }}>
+            {subtitle}
+          </Typography>
+        )}
+        {meta && (
+          <Box sx={{ mt: 3, fontFamily: "var(--md-font-mono)", fontSize: "0.78rem", color: "text.secondary" }}>
+            {meta}
+          </Box>
+        )}
       </Container>
     </Box>
   );

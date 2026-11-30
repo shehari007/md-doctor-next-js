@@ -11,16 +11,18 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import SendRounded from "@mui/icons-material/SendRounded";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
 import { siteConfig } from "@/lib/config";
 import { radii } from "@/theme/theme";
-import PageHero from "./PageHero";
 
-export default function ContactContent() {
+/**
+ * Client Component (the form needs state). The page header is rendered on the
+ * server and passed in, so its <h1> doesn't depend on hydration.
+ */
+export default function ContactContent({ pageHero }: { pageHero: React.ReactNode }) {
   const t = useTranslations("contact");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [snack, setSnack] = useState<string | null>(null);
@@ -37,35 +39,37 @@ export default function ContactContent() {
     window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
   };
 
-  const cards = [
+  const directLinks = [
+    { icon: <GitHubIcon fontSize="small" />, label: t("githubCard"), href: siteConfig.repoUrl, external: true },
     {
-      icon: <GitHubIcon />,
-      label: t("githubCard"),
-      href: siteConfig.repoUrl,
-      color: "#8b5cf6",
-    },
-    {
-      icon: <EmailRoundedIcon />,
+      icon: <EmailRoundedIcon fontSize="small" />,
       label: t("emailCard"),
       href: `mailto:${siteConfig.email}`,
-      color: "#22d3ee",
+      external: false,
     },
   ];
 
   return (
     <Box sx={{ pb: { xs: 8, md: 12 } }}>
-      <PageHero title={t("title")} subtitle={t("subtitle")} />
-      <Container maxWidth="md">
+      {pageHero}
+      <Container
+        maxWidth="lg"
+        sx={{
+          pt: { xs: 5, md: 8 },
+          display: "grid",
+          gap: { xs: 6, md: 10 },
+          gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1fr) 300px" },
+          alignItems: "start",
+        }}
+      >
         <Paper
-          component={motion.form}
+          component="form"
           onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          noValidate
           elevation={0}
           sx={{
             p: { xs: 2.5, md: 4 },
-            borderRadius: `${radii.card}px`,
+            borderRadius: `${radii.surface}px`,
             border: "1px solid",
             borderColor: "divider",
           }}
@@ -74,13 +78,19 @@ export default function ContactContent() {
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
               <TextField
                 fullWidth
+                required
+                name="name"
+                autoComplete="name"
                 label={t("nameLabel")}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
               <TextField
                 fullWidth
+                required
                 type="email"
+                name="email"
+                autoComplete="email"
                 label={t("emailLabel")}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -88,67 +98,65 @@ export default function ContactContent() {
             </Stack>
             <TextField
               fullWidth
+              required
               multiline
-              minRows={5}
+              name="message"
+              minRows={6}
               label={t("messageLabel")}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
             />
-            <Box>
-              <Button type="submit" variant="contained" size="large" endIcon={<SendRounded />}>
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={2}
+              sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}
+            >
+              <Typography variant="body2" color="text.secondary">
+                {t("note")}
+              </Typography>
+              <Button
+                type="submit"
+                variant="contained"
+                size="large"
+                endIcon={<SendRounded className="md-flip-rtl" />}
+                sx={{ flexShrink: 0 }}
+              >
                 {t("send")}
               </Button>
-            </Box>
-            <Typography variant="caption" color="text.secondary">
-              {t("note")}
-            </Typography>
+            </Stack>
           </Stack>
         </Paper>
 
-        <Typography variant="overline" color="text.secondary" sx={{ display: "block", mt: 5, mb: 1.5, fontWeight: 700 }}>
-          {t("orReach")}
-        </Typography>
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-          {cards.map((card) => (
-            <Paper
-              key={card.label}
-              component="a"
-              href={card.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              elevation={0}
-              sx={{
-                flex: 1,
-                p: 2.5,
-                borderRadius: `${radii.card}px`,
-                border: "1px solid",
-                borderColor: "divider",
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-                textDecoration: "none",
-                color: "text.primary",
-                transition: "all .2s ease",
-                "&:hover": { borderColor: card.color, transform: "translateY(-3px)" },
-              }}
-            >
-              <Box
-                sx={{
-                  width: 46,
-                  height: 46,
-                  borderRadius: `${radii.control}px`,
-                  display: "grid",
-                  placeItems: "center",
-                  color: "#fff",
-                  background: `linear-gradient(135deg, ${card.color}, ${card.color}bb)`,
-                }}
-              >
-                {card.icon}
+        <Box component="aside">
+          <Typography variant="overline" component="h2" color="text.secondary">
+            {t("orReach")}
+          </Typography>
+          <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, mt: 1.5, borderTop: "1px solid", borderColor: "divider" }}>
+            {directLinks.map((link) => (
+              <Box component="li" key={link.label} sx={{ borderBottom: "1px solid", borderColor: "divider" }}>
+                <Box
+                  component="a"
+                  href={link.href}
+                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1.5,
+                    py: 2,
+                    color: "text.primary",
+                    textDecoration: "none",
+                    fontWeight: 600,
+                    "& svg": { color: "primary.main" },
+                    "&:hover": { color: "primary.main" },
+                  }}
+                >
+                  {link.icon}
+                  {link.label}
+                </Box>
               </Box>
-              <Typography sx={{ fontWeight: 600 }}>{card.label}</Typography>
-            </Paper>
-          ))}
-        </Stack>
+            ))}
+          </Box>
+        </Box>
       </Container>
 
       <Snackbar

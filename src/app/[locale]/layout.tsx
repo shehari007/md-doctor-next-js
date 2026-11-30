@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { cookies } from "next/headers";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Box } from "@mui/material";
+import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 
-import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/sora";
-import "katex/dist/katex.min.css";
 import "../globals.css";
 
 import { routing, getDirection } from "@/i18n/routing";
-import type { ColorMode } from "@/theme/theme";
+import { COLOR_MODE_STORAGE_KEY, COLOR_SCHEME_ATTRIBUTE } from "@/theme/theme";
+import { fontVariables } from "@/theme/fonts";
 import ThemeRegistry from "@/theme/ThemeRegistry";
 import { StorageProvider } from "@/lib/storage/StorageProvider";
 import { siteConfig } from "@/lib/config";
 import { BASE_URL } from "@/lib/seo";
 import Header from "@/components/layout/Header";
+
+/** Message namespaces read by client components (header, editor, forms). */
+const CLIENT_NAMESPACES = ["nav", "common", "editor", "storage", "contact", "notFound"];
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -27,10 +28,10 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Tints the mobile browser chrome and the installed PWA title bar.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f6fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0c16" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f3ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#121413" },
   ],
-  colorScheme: "dark light",
+  colorScheme: "light dark",
   // Ask the browser to resize the layout viewport when the on-screen keyboard
   // opens (Android/Chromium) so the editor toolbars stay visible while typing.
   interactiveWidget: "resizes-content",
@@ -45,6 +46,8 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "meta" });
 
   const title = `${t("title")} · ${t("tagline")}`;
+  const google = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  const bing = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
   return {
     metadataBase: new URL(BASE_URL),
@@ -62,9 +65,9 @@ export async function generateMetadata({
       "online markdown",
       "markdown to pdf",
       "markdown to html",
-      "export pdf",
-      "live preview",
-      "next.js",
+      "markdown cheat sheet",
+      "markdown preview",
+      "free markdown editor",
       "open source",
     ],
     // NOTE: `alternates` is deliberately NOT set here. Next merges metadata
@@ -92,6 +95,15 @@ export async function generateMetadata({
         "max-video-preview": -1,
       },
     },
+    // Search Console / Bing Webmaster ownership tags, set per deployment.
+    ...(google || bing
+      ? {
+          verification: {
+            ...(google ? { google } : {}),
+            ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+          },
+        }
+      : {}),
     // Icons come from the file conventions in src/app: icon.svg, apple-icon.tsx
     // and the web manifest. A crawlable URL is required — Google ignores
     // favicons declared as `data:` URIs, which is what this used to ship.
@@ -112,17 +124,43 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const dir = getDirection(locale);
-  const cookieStore = await cookies();
-  const initialMode: ColorMode =
-    cookieStore.get("md-color-mode")?.value === "light" ? "light" : "dark";
+  const [messages, nav] = await Promise.all([
+    getMessages(),
+    getTranslations({ locale, namespace: "nav" }),
+  ]);
+  // Marketing pages are Server Components and read their copy on the server.
+  // Only ship the namespaces client components actually use, instead of the
+  // whole catalogue (FAQ, cheat sheet, legal copy…) in every page payload.
+  const clientMessages = Object.fromEntries(
+    CLIENT_NAMESPACES.filter((ns) => ns in messages).map((ns) => [ns, messages[ns]]),
+  );
 
+  // No cookies or headers are read here, so every page is statically
+  // prerendered. The colour scheme is resolved in the browser before first
+  // paint by InitColorSchemeScript (stored choice, else the OS preference).
   return (
-    <html lang={locale} dir={dir} data-theme={initialMode} suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={dir}
+      className={fontVariables}
+      // Smooth in-page anchor jumps, but instant scroll on route changes.
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>
-        <NextIntlClientProvider>
-          <ThemeRegistry initialMode={initialMode} direction={dir}>
+        <InitColorSchemeScript
+          attribute={COLOR_SCHEME_ATTRIBUTE}
+          modeStorageKey={COLOR_MODE_STORAGE_KEY}
+          defaultMode="system"
+        />
+        <a href="#main" className="md-skip">
+          {nav("skipToContent")}
+        </a>
+        <NextIntlClientProvider messages={clientMessages}>
+          <ThemeRegistry direction={dir}>
             <StorageProvider>
               <Box
+                className="md-shell"
                 sx={{
                   display: "flex",
                   flexDirection: "column",
@@ -130,7 +168,12 @@ export default async function LocaleLayout({
                 }}
               >
                 <Header />
-                <Box component="main" sx={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>
+                <Box
+                  component="main"
+                  id="main"
+                  tabIndex={-1}
+                  sx={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", outline: "none" }}
+                >
                   {children}
                 </Box>
               </Box>

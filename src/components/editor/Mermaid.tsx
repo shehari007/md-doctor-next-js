@@ -28,7 +28,7 @@ export default function Mermaid({ code }: { code: string }) {
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
-          theme: mode === "dark" ? "dark" : "default",
+          theme: mode === "dark" ? "dark" : "neutral",
           fontFamily: "inherit",
         });
         const { svg: rendered } = await mermaid.render(`mmd-${reactId}`, code);

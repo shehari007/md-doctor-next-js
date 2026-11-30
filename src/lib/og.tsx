@@ -1,14 +1,26 @@
 import { ImageResponse } from "next/og";
 
 export const OG_SIZE = { width: 1200, height: 630 };
-export const OG_ALT = "MD Doctor — the professional Markdown workspace";
+export const OG_ALT = "MD Doctor — free online Markdown editor";
 export const OG_CONTENT_TYPE = "image/png";
 
-const BRAND_GRADIENT =
-  "linear-gradient(135deg, #6d5efc 0%, #8b5cf6 45%, #22d3ee 100%)";
+const PAPER = "#f4f3ef";
+const CARD = "#fbfbf9";
+const INK = "#17181a";
+const MUTED = "#55575c";
+const ACCENT = "#0b6b5d";
+const RULE = "#dcdbd6";
+
+const ROWS: [string, string][] = [
+  ["# Release notes", "Release notes"],
+  ["Ship **fast**, write _clearly_.", "Ship fast, write clearly."],
+  ["- [x] Live preview", "☑ Live preview"],
+  ["> Plain text ages well.", "Plain text ages well."],
+];
 
 /**
- * The social share card.
+ * The social share card, in the site's paper-and-ink identity: the headline
+ * on the left, a source → rendered specimen on the right.
  *
  * Copy stays Latin-only on purpose: ImageResponse ships a Latin font, and
  * rendering the Arabic or Urdu taglines here without embedding a font file
@@ -22,105 +34,79 @@ export function renderOgCard() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#0a0c16",
-          padding: "72px 80px",
+          background: PAPER,
+          padding: "64px 72px",
           fontFamily: "sans-serif",
-          position: "relative",
+          gap: 56,
         }}
       >
-        {/* Brand gradient wash, matching theme.ts */}
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 560 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <svg width="64" height="64" viewBox="0 0 32 32">
+              <rect width="32" height="32" rx="7" fill={ACCENT} />
+              <path d="M6.5 22.5V9.5h2.9l3.6 4.9 3.6-4.9h2.9v13h-2.9v-8.4l-3.6 4.8-3.6-4.8v8.4z" fill="#ffffff" />
+              <path
+                d="M24.2 9.8v9.4M21.2 16.4l3 3.1 3-3.1"
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <div style={{ display: "flex", fontSize: 34, fontWeight: 700, color: INK }}>MD Doctor</div>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+            <div style={{ display: "flex", fontSize: 22, color: ACCENT, letterSpacing: 3, fontWeight: 600 }}>
+              FREE ONLINE MARKDOWN EDITOR
+            </div>
+            <div style={{ display: "flex", fontSize: 64, fontWeight: 700, color: INK, lineHeight: 1.08 }}>
+              Plain-text Markdown in, polished documents out.
+            </div>
+          </div>
+
+          <div style={{ display: "flex", fontSize: 24, color: MUTED }}>
+            Live preview · Math · Diagrams · Export to HTML &amp; PDF
+          </div>
+        </div>
+
         <div
           style={{
-            position: "absolute",
-            top: -260,
-            right: -160,
-            width: 760,
-            height: 760,
-            borderRadius: 9999,
-            background: BRAND_GRADIENT,
-            opacity: 0.5,
             display: "flex",
+            flexDirection: "column",
+            flex: 1,
+            alignSelf: "center",
+            background: CARD,
+            border: `2px solid ${RULE}`,
+            borderRadius: 14,
+            overflow: "hidden",
           }}
-        />
-
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <div
-            style={{
-              width: 88,
-              height: 88,
-              borderRadius: 24,
-              background: BRAND_GRADIENT,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 52,
-              fontWeight: 800,
-              color: "#ffffff",
-            }}
-          >
-            M
-          </div>
-          <div
-            style={{
-              fontSize: 30,
-              fontWeight: 600,
-              color: "#a2a7c4",
-              letterSpacing: 1,
-              display: "flex",
-            }}
-          >
-            mddoctor.msyb.dev
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div
-            style={{
-              fontSize: 92,
-              fontWeight: 800,
-              color: "#eef0f8",
-              lineHeight: 1.05,
-              display: "flex",
-            }}
-          >
-            MD Doctor
-          </div>
-          <div
-            style={{
-              fontSize: 40,
-              fontWeight: 500,
-              color: "#a2a7c4",
-              lineHeight: 1.3,
-              display: "flex",
-              maxWidth: 920,
-            }}
-          >
-            The professional Markdown workspace — live preview, math, diagrams,
-            and one-click export to HTML &amp; PDF.
-          </div>
-        </div>
-
-        <div style={{ display: "flex", gap: 16 }}>
-          {["Free & open source", "Works offline", "No account needed"].map(
-            (chip) => (
+        >
+          {ROWS.map(([source, rendered], i) => (
+            <div
+              key={source}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                padding: "18px 26px",
+                gap: 8,
+                borderTop: i === 0 ? "none" : `2px dashed ${RULE}`,
+              }}
+            >
+              <div style={{ display: "flex", fontSize: 20, color: ACCENT, fontFamily: "monospace" }}>{source}</div>
               <div
-                key={chip}
                 style={{
                   display: "flex",
-                  padding: "14px 28px",
-                  borderRadius: 9999,
-                  border: "2px solid #2a2f45",
-                  color: "#eef0f8",
-                  fontSize: 28,
-                  fontWeight: 600,
+                  fontSize: i === 0 ? 34 : 24,
+                  fontWeight: i === 0 ? 700 : 500,
+                  color: INK,
                 }}
               >
-                {chip}
+                {rendered}
               </div>
-            ),
-          )}
+            </div>
+          ))}
         </div>
       </div>
     ),

@@ -16,12 +16,13 @@ export const OG_IMAGE = {
   url: `${BASE_URL}/og.png`,
   width: 1200,
   height: 630,
-  alt: "MD Doctor — the professional Markdown workspace",
+  alt: "MD Doctor — free online Markdown editor",
 } as const;
 
 export type RouteKey =
   | "home"
   | "editor"
+  | "cheatsheet"
   | "about"
   | "privacy"
   | "terms"
@@ -50,8 +51,9 @@ export interface SiteRoute {
  * appear in one and be missing from another.
  */
 export const ROUTES: readonly SiteRoute[] = [
-  { key: "home", path: "", navKey: "home", priority: 1.0, changeFrequency: "weekly", lastModified: "2026-07-06" },
-  { key: "editor", path: "/editor", navKey: "editor", priority: 0.9, changeFrequency: "weekly", lastModified: "2026-07-11" },
+  { key: "home", path: "", navKey: "home", priority: 1.0, changeFrequency: "weekly", lastModified: "2026-11-30" },
+  { key: "editor", path: "/editor", navKey: "editor", priority: 0.9, changeFrequency: "weekly", lastModified: "2026-11-30" },
+  { key: "cheatsheet", path: "/markdown-cheat-sheet", navKey: "cheatSheet", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-30" },
   { key: "about", path: "/about", navKey: "about", priority: 0.6, changeFrequency: "monthly", lastModified: "2026-07-06" },
   { key: "contact", path: "/contact", navKey: "contact", priority: 0.5, changeFrequency: "yearly", lastModified: "2026-07-06" },
   { key: "privacy", path: "/privacy", navKey: "privacy", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-07-06" },
@@ -104,19 +106,19 @@ export async function buildPageMetadata(
   key: RouteKey,
 ): Promise<Metadata> {
   const route = routeFor(key);
-  const [meta, nav, seo] = await Promise.all([
+  const [meta, titles, seo] = await Promise.all([
     getTranslations({ locale, namespace: "meta" }),
-    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "titles" }),
     getTranslations({ locale, namespace: "seo" }),
   ]);
 
   const isHome = key === "home";
-  const brandTitle = `${meta("title")} · ${meta("tagline")}`;
-  // Home already contains the brand, so it opts out of the layout's
-  // "%s · MD Doctor" template — otherwise the tab reads
-  // "MD Doctor · … · MD Doctor". Sub-pages take the template.
-  const title = isHome ? { absolute: brandTitle } : nav(route.navKey);
-  const ogTitle = isHome ? brandTitle : `${nav(route.navKey)} · ${meta("title")}`;
+  // <title> leads with the query people search ("free online markdown
+  // editor", "markdown cheat sheet"), brand last. Home already contains the
+  // brand, so it opts out of the layout's "%s · MD Doctor" template.
+  const pageTitle = titles(key);
+  const title = isHome ? { absolute: pageTitle } : pageTitle;
+  const ogTitle = isHome ? pageTitle : `${pageTitle} · ${meta("title")}`;
   const description = seo(key);
   const url = absoluteUrl(locale, route.path);
 

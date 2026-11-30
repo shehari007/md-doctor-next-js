@@ -16,7 +16,6 @@ import {
   Stack,
   Toolbar,
   Tooltip,
-  useScrollTrigger,
   useTheme,
 } from "@mui/material";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
@@ -32,12 +31,11 @@ export default function Header() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 8 });
   const { direction } = useTheme();
 
   const navLinks = [
-    { href: "/", label: t("home") },
     { href: "/editor", label: t("editor") },
+    { href: "/markdown-cheat-sheet", label: t("cheatSheet") },
     { href: "/about", label: t("about") },
   ];
 
@@ -49,52 +47,61 @@ export default function Header() {
       position="sticky"
       className="md-no-print"
       sx={{
-        backdropFilter: "blur(14px)",
-        backgroundColor: (theme) =>
-          scrolled
-            ? theme.palette.mode === "light"
-              ? "rgba(255,255,255,0.82)"
-              : "rgba(10,12,22,0.72)"
-            : "transparent",
-        borderBottom: (theme) =>
-          scrolled ? `1px solid ${theme.palette.divider}` : "1px solid transparent",
-        transition: "background-color .25s ease, border-color .25s ease",
+        color: "text.primary",
+        bgcolor: "var(--md-header-bg)",
+        backdropFilter: "saturate(1.4) blur(12px)",
+        borderBottom: "1px solid",
+        borderColor: "divider",
       }}
     >
       <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ minHeight: { xs: 62, md: 70 }, gap: 1 }}>
+        <Toolbar disableGutters sx={{ minHeight: { xs: 58, md: 64 }, gap: 1 }}>
           <Box
             component={Link}
             href="/"
-            sx={{ display: "inline-flex", textDecoration: "none", color: "inherit" }}
-            aria-label={siteConfig.name}
+            sx={{ display: "inline-flex", textDecoration: "none", color: "inherit", py: 1 }}
+            aria-label={`${siteConfig.name} — ${t("home")}`}
           >
             <Logo />
           </Box>
 
-          <Box sx={{ flexGrow: 1 }} />
-
-          <Stack
-            direction="row"
-            spacing={0.5}
-            sx={{ display: { xs: "none", md: "flex" }, marginInlineEnd: 1 }}
+          <Box
+            component="nav"
+            aria-label={t("primaryNav")}
+            sx={{ display: { xs: "none", md: "flex" }, gap: 0.5, marginInlineStart: 4 }}
           >
-            {navLinks.map((link) => (
-              <Button
-                key={link.href}
-                component={Link}
-                href={link.href}
-                color="inherit"
-                sx={{
-                  fontWeight: 600,
-                  color: isActive(link.href) ? "primary.main" : "text.secondary",
-                  "&:hover": { color: "text.primary", background: "transparent" },
-                }}
-              >
-                {link.label}
-              </Button>
-            ))}
-          </Stack>
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Button
+                  key={link.href}
+                  component={Link}
+                  href={link.href}
+                  color="inherit"
+                  aria-current={active ? "page" : undefined}
+                  sx={{
+                    position: "relative",
+                    fontWeight: 600,
+                    color: active ? "text.primary" : "text.secondary",
+                    "&:hover": { color: "text.primary", background: "transparent" },
+                    "&::after": {
+                      content: '""',
+                      position: "absolute",
+                      insetInline: 16,
+                      bottom: -13,
+                      height: 2,
+                      bgcolor: "primary.main",
+                      opacity: active ? 1 : 0,
+                    },
+                  }}
+                >
+                  {link.label}
+                </Button>
+              );
+            })}
+          </Box>
+
+          <Box sx={{ flexGrow: 1 }} />
 
           <Stack direction="row" spacing={0.25} sx={{ alignItems: "center" }}>
             <Tooltip title={t("github")}>
@@ -145,8 +152,8 @@ export default function Header() {
           <Logo />
         </Box>
         <Divider />
-        <List>
-          {navLinks.map((link) => (
+        <List component="nav" aria-label={t("primaryNav")}>
+          {[{ href: "/", label: t("home") }, ...navLinks].map((link) => (
             <ListItemButton
               key={link.href}
               component={Link}

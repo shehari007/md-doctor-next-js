@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import ContactContent from "@/components/marketing/ContactContent";
+import PageHero from "@/components/marketing/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
@@ -21,10 +22,13 @@ export default async function ContactPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "contact" });
   return (
     <>
       <JsonLd data={await breadcrumbJsonLd(locale, "contact")} />
-      <ContactContent />
+      <ContactContent
+        pageHero={<PageHero eyebrow="contact.md" title={t("title")} subtitle={t("subtitle")} />}
+      />
     </>
   );
 }

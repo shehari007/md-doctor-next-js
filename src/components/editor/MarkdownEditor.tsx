@@ -64,6 +64,7 @@ import {
   copyToClipboard,
 } from "@/lib/export/exporters";
 import { readFileAsMarkdown, ACCEPTED_IMPORT_TYPES } from "@/lib/import/importer";
+import { takeStashedDocument } from "@/lib/handoff";
 
 import EditorToolbar from "./EditorToolbar";
 import EditorTextArea from "./EditorTextArea";
@@ -104,6 +105,7 @@ export default function MarkdownEditor() {
   const [settingsAnchor, setSettingsAnchor] = useState<null | HTMLElement>(null);
   const [confirm, setConfirm] = useState<null | "reset" | "clear">(null);
   const [snack, setSnack] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
 
   const title = useMemo(() => deriveTitle(content, t("untitled")), [content, t]);
   const stats = useMemo(() => getStats(content), [content]);
@@ -117,6 +119,16 @@ export default function MarkdownEditor() {
   useEffect(() => {
     if (!ready || loadedRef.current) return;
     loadedRef.current = true;
+    // A document handed over from the homepage ("Open a .md file") or the
+    // cheat sheet ("Try in editor") wins over the last saved one. It opens as
+    // a new document, so nothing already saved is overwritten.
+    const handed = takeStashedDocument();
+    if (handed !== null) {
+      setContent(handed);
+      setDocId(null);
+      setSaveState("idle");
+      return;
+    }
     if (consent === "granted") {
       listDocuments().then((docs) => {
         if (docs.length > 0) {
@@ -221,10 +233,7 @@ export default function MarkdownEditor() {
 
   const handleImportClick = () => fileInputRef.current?.click();
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
+  const importFile = async (file: File) => {
     try {
       const md = await readFileAsMarkdown(file);
       setContent(md);
@@ -234,6 +243,35 @@ export default function MarkdownEditor() {
     } catch {
       setSnack(t("importError"));
     }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (file) importFile(file);
+  };
+
+  /* -------------------------------------------- drag & drop a file to open */
+  const hasFiles = (e: React.DragEvent) => Array.from(e.dataTransfer.types).includes("Files");
+
+  const handleDragOver = (e: React.DragEvent) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+    if (!dragging) setDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    // Ignore leave events fired when moving between child elements.
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    setDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) importFile(file);
   };
 
   const requestSave = () => {
@@ -304,6 +342,7 @@ export default function MarkdownEditor() {
 
   return (
     <Box
+      className="md-editor"
       sx={{
         position: fullscreen ? "fixed" : "relative",
         // inset: 0 alone sizes the fullscreen box; a fixed 100dvh height would
@@ -316,7 +355,33 @@ export default function MarkdownEditor() {
         flexDirection: "column",
         bgcolor: "background.default",
       }}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
     >
+      <h1 className="sr-only">{t("pageHeading")}</h1>
+
+      {dragging && (
+        <Box
+          aria-hidden
+          sx={{
+            position: "absolute",
+            inset: 8,
+            zIndex: 40,
+            display: "grid",
+            placeItems: "center",
+            pointerEvents: "none",
+            border: "2px dashed",
+            borderColor: "primary.main",
+            borderRadius: 2,
+            bgcolor: "var(--md-accent-soft)",
+            backdropFilter: "blur(2px)",
+          }}
+        >
+          <Typography sx={{ fontWeight: 700, color: "primary.main" }}>{t("dropToImport")}</Typography>
+        </Box>
+      )}
+
       {/* Top action strip */}
       <Stack
         direction="row"
@@ -425,11 +490,12 @@ export default function MarkdownEditor() {
               display: "flex",
               flexDirection: "column",
               // Panes never sit side by side below md, so no divider there.
+              // Colour inline: a responsive `1px solid` would land in a media
+              // query after `borderColor` and reset it to currentColor.
               borderInlineEnd: {
                 xs: "none",
-                md: showPreview ? "1px solid" : "none",
+                md: showPreview ? "1px solid var(--mui-palette-divider)" : "none",
               },
-              borderColor: "divider",
             }}
           >
             <EditorTextArea

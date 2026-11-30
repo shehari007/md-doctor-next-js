@@ -64,9 +64,9 @@ export default function BubbleToolbar({ position, onAction, onLink }: Props) {
           borderRadius: 2,
           border: "1px solid",
           borderColor: "divider",
-          bgcolor: (theme) =>
-            theme.palette.mode === "light" ? "#1a1c2e" : "#1e2136",
-          color: "#fff",
+          // Inverse "ink" surface: dark on paper, light on the dark scheme.
+          bgcolor: "secondary.main",
+          color: "secondary.contrastText",
         }}
       >
         {btn(t("bold"), <FormatBoldRounded fontSize="small" />, () => onAction("bold"))}
@@ -75,7 +75,7 @@ export default function BubbleToolbar({ position, onAction, onLink }: Props) {
           onAction("strike"),
         )}
         {btn(t("code"), <CodeRounded fontSize="small" />, () => onAction("code"))}
-        <Divider orientation="vertical" flexItem sx={{ mx: 0.3, borderColor: "rgba(255,255,255,0.15)" }} />
+        <Divider orientation="vertical" flexItem sx={{ mx: 0.3, borderColor: "currentColor", opacity: 0.2 }} />
         {btn(t("quote"), <FormatQuoteRounded fontSize="small" />, () => onAction("quote"))}
         {btn(t("link"), <LinkRounded fontSize="small" />, onLink)}
       </Paper>

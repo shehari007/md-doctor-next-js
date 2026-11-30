@@ -20,8 +20,7 @@ import SlashMenu, {
 } from "./SlashMenu";
 import BubbleToolbar from "./BubbleToolbar";
 
-const EDITOR_FONT =
-  '"JetBrains Mono", "SFMono-Regular", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace';
+const EDITOR_FONT = "var(--md-font-mono)";
 const PAD = 18;
 
 interface SlashState {
@@ -372,10 +371,7 @@ export default function EditorTextArea({
           overflow: "hidden",
           borderInlineEnd: "1px solid",
           borderColor: "divider",
-          bgcolor: (theme) =>
-            theme.palette.mode === "light"
-              ? "rgba(24,27,52,0.015)"
-              : "rgba(255,255,255,0.015)",
+          bgcolor: "var(--md-subtle-2)",
           userSelect: "none",
         }}
         aria-hidden
@@ -444,22 +440,32 @@ export default function EditorTextArea({
           }}
         />
 
-        {/* Hidden mirror used to measure per-line heights for the gutter. */}
+        {/* Hidden mirror used to measure per-line heights for the gutter.
+            Clipped to the pane so a long document's mirror can't extend the
+            page's scrollable area. */}
         <Box
-          ref={mirrorRef}
           aria-hidden
           sx={{
             position: "absolute",
-            top: 0,
-            left: 0,
+            inset: 0,
+            overflow: "hidden",
             visibility: "hidden",
             pointerEvents: "none",
-            whiteSpace: "pre-wrap",
-            overflowWrap: "anywhere",
-            boxSizing: "border-box",
             zIndex: -1,
           }}
-        />
+        >
+          <Box
+            ref={mirrorRef}
+            sx={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              whiteSpace: "pre-wrap",
+              overflowWrap: "anywhere",
+              boxSizing: "border-box",
+            }}
+          />
+        </Box>
 
         <AnimatePresence>
           {slash.open && (

@@ -1,44 +1,28 @@
 "use client";
 
-import { IconButton, Tooltip } from "@mui/material";
-import { AnimatePresence, motion } from "motion/react";
+import { Box, IconButton, Tooltip } from "@mui/material";
 import { useTranslations } from "next-intl";
 import LightModeRoundedIcon from "@mui/icons-material/LightModeRounded";
 import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
 import { useColorMode } from "@/theme/ThemeRegistry";
 
+const DARK = '[data-theme="dark"] &';
+
 export default function ThemeToggle() {
-  const { mode, toggle } = useColorMode();
+  const { toggle } = useColorMode();
   const t = useTranslations("nav");
 
-  const handleToggle = () => {
-    // Keep the <html data-theme> attribute in sync for CSS-driven styling.
-    const next = mode === "light" ? "dark" : "light";
-    if (typeof document !== "undefined") {
-      document.documentElement.dataset.theme = next;
-    }
-    toggle();
-  };
-
+  // Both icons are rendered and CSS picks one from <html data-theme>, so the
+  // server HTML is already correct and nothing swaps after hydration.
   return (
     <Tooltip title={t("toggleTheme")}>
-      <IconButton onClick={handleToggle} color="inherit" aria-label={t("toggleTheme")}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={mode}
-            initial={{ y: -12, opacity: 0, rotate: -30 }}
-            animate={{ y: 0, opacity: 1, rotate: 0 }}
-            exit={{ y: 12, opacity: 0, rotate: 30 }}
-            transition={{ duration: 0.2 }}
-            style={{ display: "inline-flex" }}
-          >
-            {mode === "light" ? (
-              <DarkModeRoundedIcon />
-            ) : (
-              <LightModeRoundedIcon />
-            )}
-          </motion.span>
-        </AnimatePresence>
+      <IconButton onClick={toggle} color="inherit" aria-label={t("toggleTheme")}>
+        <Box component="span" sx={{ display: "inline-flex", [DARK]: { display: "none" } }}>
+          <DarkModeRoundedIcon />
+        </Box>
+        <Box component="span" sx={{ display: "none", [DARK]: { display: "inline-flex" } }}>
+          <LightModeRoundedIcon />
+        </Box>
       </IconButton>
     </Tooltip>
   );

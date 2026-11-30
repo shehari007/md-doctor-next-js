@@ -1,5 +1,40 @@
+/* ---------------------------------------------------------------------------
+   Design tokens that are not part of the MUI palette. Palette colours are
+   available as --mui-palette-* (generated from src/theme/theme.ts); these add
+   the paper/ink details. <html data-theme> is set before paint by
+   InitColorSchemeScript.
+--------------------------------------------------------------------------- */
 :root {
-  --md-radius: 14px;
+  --md-font-serif: var(--font-serif), Georgia, Cambria, "Times New Roman", var(--font-arabic), serif;
+  --md-font-mono: var(--font-mono), ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --md-grid: rgba(23, 24, 26, 0.055);
+  --md-mark: rgba(250, 204, 21, 0.45);
+  --md-selection: rgba(11, 107, 93, 0.2);
+  --md-scrollbar: rgba(23, 24, 26, 0.25);
+  --md-subtle: rgba(23, 24, 26, 0.035);
+  --md-subtle-2: rgba(23, 24, 26, 0.018);
+  --md-code-bg: rgba(23, 24, 26, 0.06);
+  --md-pre-bg: #efeee9;
+  --md-accent-soft: rgba(11, 107, 93, 0.1);
+  --md-header-bg: rgba(244, 243, 239, 0.88);
+}
+
+[data-theme="dark"] {
+  --md-grid: rgba(236, 235, 230, 0.05);
+  --md-mark: rgba(76, 201, 176, 0.24);
+  --md-selection: rgba(76, 201, 176, 0.28);
+  --md-scrollbar: rgba(236, 235, 230, 0.22);
+  --md-subtle: rgba(236, 235, 230, 0.04);
+  --md-subtle-2: rgba(236, 235, 230, 0.02);
+  --md-code-bg: rgba(236, 235, 230, 0.08);
+  --md-pre-bg: #1d201f;
+  --md-accent-soft: rgba(76, 201, 176, 0.14);
+  --md-header-bg: rgba(18, 20, 19, 0.86);
+}
+
+html[dir="rtl"] {
+  --md-font-serif: var(--font-arabic), var(--font-serif), Georgia, serif;
 }
 
 html,
@@ -13,11 +48,327 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The editor is a full-viewport app on desktop: pin the shell to the viewport
+   so the editor and preview panes scroll internally and the toolbars stay in
+   view, instead of a long preview stretching the whole page. */
+@media (min-width: 900px) {
+  .md-shell:has(.md-editor) {
+    height: 100dvh;
+  }
+}
+
+/* --------------------------------------------------------------- utilities */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: hidden until focused with the keyboard. */
+.md-skip {
+  position: fixed;
+  inset-inline-start: 12px;
+  top: 10px;
+  z-index: 2000;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--mui-palette-primary-contrastText);
+  background: var(--mui-palette-primary-main);
+  transform: translateY(-160%);
+}
+.md-skip:focus {
+  transform: none;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--mui-palette-primary-main);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Directional glyphs (arrows) point the reading direction. */
+html[dir="rtl"] .md-flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* Highlighter-pen emphasis. */
+.md-mark {
+  background-image: linear-gradient(
+    transparent 58%,
+    var(--md-mark) 58%,
+    var(--md-mark) 94%,
+    transparent 94%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.04em;
+}
+
+/* Text caret that blinks after a headline. */
+.md-caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-inline-start: 0.08em;
+  vertical-align: -0.08em;
+  background: var(--mui-palette-primary-main);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .md-caret::after {
+    animation: md-blink 1.1s steps(1, end) infinite;
+  }
+}
+@keyframes md-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Plain-text link used by server-rendered pages (footer, prose). */
+.md-link {
+  color: var(--mui-palette-text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.md-link:hover {
+  color: var(--mui-palette-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.md-link--accent {
+  color: var(--mui-palette-primary-main);
+  font-weight: 600;
+}
+.md-link--accent:hover {
+  color: var(--mui-palette-primary-main);
+}
+
+/* Small mono sample, e.g. `/table`. */
+.md-chip {
+  display: inline-block;
+  font-family: var(--md-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--md-subtle);
+  color: var(--mui-palette-text-primary);
+  white-space: nowrap;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 6px;
+  font-family: var(--md-font-mono);
+  font-size: 0.78em;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
 /* Let long math / tables scroll instead of breaking the layout. */
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Rendered Markdown. Shared by the editor preview and the server-rendered
+   cheat sheet, so both always look identical.
+--------------------------------------------------------------------------- */
+.md-prose {
+  color: var(--mui-palette-text-primary);
+  font-size: 1rem;
+  line-height: 1.75;
+  word-break: break-word;
+}
+.md-prose > :first-child {
+  margin-top: 0;
+}
+.md-prose > :last-child {
+  margin-bottom: 0;
+}
+.md-prose :is(h1, h2, h3, h4, h5, h6),
+.md-prose .md-h {
+  font-family: var(--md-font-serif);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 2rem 0 0.75rem;
+  scroll-margin-top: 80px;
+}
+.md-prose :is(h1, .md-h1) {
+  font-size: 2.1rem;
+  letter-spacing: -0.02em;
+}
+.md-prose :is(h2, .md-h2) {
+  font-size: 1.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--mui-palette-divider);
+}
+.md-prose :is(h3, .md-h3) {
+  font-size: 1.3rem;
+}
+.md-prose :is(h4, .md-h4) {
+  font-size: 1.1rem;
+}
+.md-prose p {
+  margin: 0.75rem 0;
+}
+.md-prose a {
+  color: var(--mui-palette-primary-main);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.md-prose :is(ul, ol) {
+  padding-inline-start: 1.6rem;
+  margin: 0.75rem 0;
+}
+.md-prose li {
+  margin: 0.25rem 0;
+}
+.md-prose li::marker {
+  color: var(--mui-palette-primary-main);
+}
+.md-prose ul.contains-task-list {
+  list-style: none;
+  padding-inline-start: 0.5rem;
+}
+.md-prose li.task-list-item {
+  list-style: none;
+}
+.md-prose li.task-list-item::marker {
+  content: "";
+}
+.md-prose input[type="checkbox"] {
+  accent-color: var(--mui-palette-primary-main);
+  margin-inline-end: 0.5rem;
+  width: 16px;
+  height: 16px;
+  vertical-align: -2px;
+}
+.md-prose blockquote {
+  margin: 1rem 0;
+  padding: 0.3rem 1.1rem;
+  color: var(--mui-palette-text-secondary);
+  border-inline-start: 3px solid var(--mui-palette-primary-main);
+  background: var(--md-accent-soft);
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+}
+.md-prose blockquote > p {
+  margin: 0.4rem 0;
+}
+.md-prose hr {
+  border: none;
+  border-top: 1px solid var(--mui-palette-divider);
+  margin: 1.75rem 0;
+}
+.md-prose img {
+  max-width: 100%;
+  border-radius: 6px;
+  display: block;
+  margin: 1rem 0;
+}
+.md-prose code {
+  font-family: var(--md-font-mono);
+}
+.md-prose :not(pre) > code {
+  font-size: 0.86em;
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
+  background: var(--md-code-bg);
+}
+.md-prose pre {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  border: 1px solid var(--mui-palette-divider);
+  background: var(--md-pre-bg);
+}
+.md-prose pre code {
+  font-size: inherit;
+  background: none;
+  padding: 0;
+}
+.md-prose table {
+  border-collapse: collapse;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0;
+  font-size: 0.94rem;
+}
+.md-prose :is(th, td) {
+  border: 1px solid var(--mui-palette-divider);
+  padding: 0.5rem 0.8rem;
+  text-align: start;
+}
+.md-prose th {
+  font-weight: 700;
+  background: var(--md-subtle);
+}
+.md-prose tbody tr:nth-child(2n) td {
+  background: var(--md-subtle-2);
+}
+.md-prose details {
+  margin: 1rem 0;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: 6px;
+}
+.md-prose summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.md-prose .footnotes {
+  margin-top: 1.5rem;
+  padding-top: 0.5rem;
+  font-size: 0.9em;
+  color: var(--mui-palette-text-secondary);
+  border-top: 1px solid var(--mui-palette-divider);
+}
+.md-prose .katex-display {
+  margin: 1.25rem 0;
+}
+/* Long inline math can't wrap; let the formula itself scroll instead of making
+   the whole pane horizontally pannable on phones. */
+.md-prose :not(.katex-display) > .katex {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 2px;
+  vertical-align: middle;
 }
 
 /* ---------------------------------------------------------------------------
@@ -42,7 +393,6 @@ html[dir="rtl"] .MuiChip-deleteIcon {
   margin-right: -6px;
   margin-left: 5px;
 }
-
 
 /* ---------------------------------------------------------------------------
    Syntax highlighting (highlight.js token classes) — theme aware.

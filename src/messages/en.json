@@ -1,16 +1,26 @@
 {
   "meta": {
     "title": "MD Doctor",
-    "tagline": "The professional Markdown workspace",
-    "description": "Write, edit and polish beautiful Markdown in your browser. Live preview, cursor quick-actions, math, diagrams, and one-click export to Markdown, HTML and PDF. Free, open source and fully offline."
+    "tagline": "Free online Markdown editor",
+    "description": "A free online Markdown editor with live preview, LaTeX math, Mermaid diagrams and one-click export to Markdown, HTML and PDF. Open source, no sign-up — your documents never leave your browser."
+  },
+  "titles": {
+    "home": "Free Online Markdown Editor with Live Preview — MD Doctor",
+    "editor": "Online Markdown Editor — Write, Preview & Export to PDF",
+    "cheatsheet": "Markdown Cheat Sheet: Syntax with Live Examples",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
   },
   "seo": {
-    "home": "A free online Markdown editor with live preview. Write, format and export Markdown to HTML or PDF straight from your browser — no account, no upload, works offline.",
+    "home": "Free online Markdown editor with live preview, tables, LaTeX math and Mermaid diagrams. Export to HTML or PDF in one click. No sign-up, nothing uploaded.",
     "editor": "Open the free Markdown editor: live side-by-side preview, toolbar and slash commands, tables, LaTeX math, Mermaid diagrams, and one-click export to .md, HTML or PDF. Your documents stay on your device.",
     "about": "What MD Doctor is, why it was built, and the open-source stack behind it — Next.js, React and MUI, with every document stored locally in your browser.",
     "privacy": "MD Doctor stores your documents in your own browser and sends nothing to a server. Read exactly what is and is not collected.",
     "terms": "The terms of use for MD Doctor — an MIT-licensed, free Markdown editor provided as-is with no account and no data collection.",
-    "contact": "Get in touch about MD Doctor: report a bug, request a feature, or reach the maintainer by email or on GitHub."
+    "contact": "Get in touch about MD Doctor: report a bug, request a feature, or reach the maintainer by email or on GitHub.",
+    "cheatsheet": "A complete Markdown cheat sheet with rendered examples: headings, lists, links, tables, task lists, footnotes, code blocks, LaTeX math and Mermaid diagrams."
   },
   "nav": {
     "home": "Home",
@@ -24,7 +34,10 @@
     "openEditor": "Open Editor",
     "language": "Language",
     "toggleTheme": "Toggle theme",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "cheatSheet": "Cheat sheet",
+    "skipToContent": "Skip to content",
+    "primaryNav": "Main"
   },
   "common": {
     "save": "Save",
@@ -47,17 +60,12 @@
     "loading": "Loading…"
   },
   "home": {
-    "badge": "100% free & open source",
-    "heroTitleTop": "Write Markdown that looks",
-    "heroTitleHighlight": "absolutely professional",
-    "heroSubtitle": "A gorgeous, distraction-free Markdown editor built from scratch. Live preview, quick-actions right at your cursor, math, diagrams and one-click export, all running privately in your browser.",
+    "heroTitleTop": "Plain-text Markdown in,",
+    "heroTitleHighlight": "polished documents out.",
+    "heroSubtitle": "Write in a fast, focused editor and watch your document typeset as you go — tables, LaTeX math, Mermaid diagrams and highlighted code included. Export to HTML or PDF in one click. No account, and nothing ever leaves your browser.",
     "ctaPrimary": "Start writing",
-    "ctaSecondary": "Star on GitHub",
-    "trustOffline": "Works fully offline",
-    "trustNoAccount": "No account needed",
-    "trustPrivate": "Your data stays with you",
-    "featuresTitle": "Everything you need to write like a pro",
-    "featuresSubtitle": "Carefully crafted tools that stay out of your way until you need them.",
+    "featuresTitle": "Everything a Markdown document needs",
+    "featuresSubtitle": "One focused workspace, from the first heading to the exported PDF.",
     "features": {
       "editor": {
         "title": "Hand-built editor",
@@ -84,11 +92,63 @@
         "desc": "Fully translated interface in English, Turkish, Arabic and Urdu, with complete right-to-left support."
       }
     },
-    "showcaseTitle": "A workspace that feels alive",
-    "showcaseSubtitle": "Fluid motion, thoughtful theming and a layout that adapts to any screen.",
-    "ctaTitle": "Ready to write something great?",
-    "ctaSubtitle": "No sign-up, no download, no tracking. Just open the editor and start.",
-    "ctaButton": "Open the editor"
+    "ctaTitle": "Every document starts with a blank line",
+    "ctaSubtitle": "No sign-up, no download, no tracking. Open the editor and start typing.",
+    "ctaButton": "Open the editor",
+    "heroEyebrow": "Free online Markdown editor",
+    "ctaOpenFile": "Open a .md file",
+    "factLicense": "MIT licensed",
+    "factNoAccount": "No account",
+    "factPrivate": "Nothing uploaded",
+    "factLanguages": "4 languages",
+    "specimenSource": "Source",
+    "specimenRendered": "Rendered",
+    "specimenCaption": "Example: Markdown source on one side and the formatted document it produces on the other.",
+    "shortcutsTitle": "Built for the keyboard",
+    "shortcutsSubtitle": "Format without reaching for the mouse. Type “/” for the insert menu, or select text for a floating format bar.",
+    "shortcutsKeyHeader": "Keys",
+    "shortcutsActionHeader": "Action",
+    "shortcuts": {
+      "slash": "Open the insert menu at the cursor",
+      "bold": "Bold",
+      "italic": "Italic",
+      "link": "Insert a link",
+      "save": "Save to this device",
+      "indent": "Indent by two spaces",
+      "list": "Continue a list (press twice to end it)"
+    },
+    "cheatSheetCta": "Browse the full Markdown cheat sheet",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "free": {
+        "q": "Is MD Doctor free?",
+        "a": "Yes. MD Doctor is free and open source under the MIT license — no paid tier, no account and no usage limits."
+      },
+      "storage": {
+        "q": "Where are my documents stored?",
+        "a": "In your own browser. If you turn on offline saving, documents are kept on your device with IndexedDB. Nothing is uploaded to a server, so your writing stays private."
+      },
+      "pdf": {
+        "q": "How do I convert Markdown to PDF?",
+        "a": "Open the editor, write or import your Markdown, then choose Export → Print / Save as PDF. The print view uses a clean, paper-friendly layout and keeps math, tables and code highlighting intact."
+      },
+      "html": {
+        "q": "Can I export Markdown as HTML?",
+        "a": "Yes. Download a standalone .html file with its styles included, or copy the rendered HTML to paste into a CMS, an email or another document."
+      },
+      "offline": {
+        "q": "Does it work without an internet connection?",
+        "a": "Once the editor has loaded, writing, preview and export all run in your browser, so you can keep working if your connection drops."
+      },
+      "syntax": {
+        "q": "Which Markdown syntax is supported?",
+        "a": "CommonMark plus GitHub Flavored Markdown — tables, task lists, strikethrough, footnotes and autolinks — along with LaTeX math via KaTeX, Mermaid diagrams, syntax-highlighted code and inline HTML."
+      },
+      "import": {
+        "q": "Can I convert HTML to Markdown?",
+        "a": "Yes. Import an .html file (or drop it onto the editor) and MD Doctor converts it to clean Markdown, keeping headings, lists, links, tables and code blocks."
+      }
+    }
   },
   "editor": {
     "untitled": "Untitled document",
@@ -184,7 +244,9 @@
     "emptyPreview": "Your beautifully rendered document will appear here.",
     "importError": "That file could not be read as Markdown.",
     "copiedMarkdown": "Markdown copied to clipboard",
-    "copiedHTML": "HTML copied to clipboard"
+    "copiedHTML": "HTML copied to clipboard",
+    "pageHeading": "Online Markdown editor",
+    "dropToImport": "Drop a .md or .html file to open it"
   },
   "storage": {
     "title": "Save your work on this device?",
@@ -210,11 +272,11 @@
     "features": "Features",
     "sourceCode": "Source code",
     "reportIssue": "Report an issue",
-    "documentation": "Markdown guide",
     "builtWith": "Built with Next.js, React & Material UI",
     "madeBy": "Crafted by",
-    "rights": "All rights reserved.",
-    "credit": "Designed & developed by {name}"
+    "credit": "Designed & developed by {name}",
+    "faq": "FAQ",
+    "license": "MIT License"
   },
   "about": {
     "title": "About MD Doctor",
@@ -225,7 +287,12 @@
     "p4": "It is completely free and open source under the MIT license. Contributions, ideas and bug reports are always welcome.",
     "stackTitle": "Built with modern tools",
     "openTitle": "Open source",
-    "openBody": "MD Doctor is MIT-licensed. Read the code, fork it, or contribute on GitHub."
+    "openBody": "MD Doctor is MIT-licensed. Read the code, fork it, or contribute on GitHub.",
+    "factLicense": "License",
+    "factStorage": "Storage",
+    "factStorageValue": "Your browser (IndexedDB)",
+    "factLanguages": "Languages",
+    "factAuthor": "Author"
   },
   "privacy": {
     "title": "Privacy Policy",
@@ -278,5 +345,102 @@
     "title": "Page not found",
     "subtitle": "The page you're looking for drifted off into the void.",
     "cta": "Take me home"
+  },
+  "cheatsheet": {
+    "title": "Markdown cheat sheet",
+    "subtitle": "Every piece of syntax MD Doctor understands, with the exact source and the result it renders. Copy a snippet, or open it straight in the editor.",
+    "onThisPage": "On this page",
+    "source": "Markdown",
+    "result": "Result",
+    "copy": "Copy",
+    "copied": "Copied",
+    "tryIt": "Try it",
+    "groups": {
+      "basic": "Basic syntax",
+      "extended": "Extended syntax (GFM)",
+      "advanced": "Math, diagrams & HTML"
+    },
+    "mermaidNote": "Mermaid diagrams render live in the editor preview.",
+    "ctaTitle": "Try it on your own document",
+    "ctaBody": "Everything above works in the editor, with a live preview as you type.",
+    "ctaButton": "Open the editor",
+    "items": {
+      "headings": {
+        "title": "Headings",
+        "desc": "Start a line with one to six # characters. One # is the largest heading; leave a space after the last #."
+      },
+      "emphasis": {
+        "title": "Bold and italic",
+        "desc": "Wrap text in two asterisks for bold and one for italic. Three asterisks make it both."
+      },
+      "blockquote": {
+        "title": "Blockquotes",
+        "desc": "Start a line with > to quote it. A quote can contain other Markdown, including lists."
+      },
+      "unordered": {
+        "title": "Bulleted lists",
+        "desc": "Start each line with -, * or +. Indent by two spaces to nest a list."
+      },
+      "ordered": {
+        "title": "Numbered lists",
+        "desc": "Start each line with a number and a period. The first number sets where counting begins."
+      },
+      "links": {
+        "title": "Links",
+        "desc": "Put the link text in square brackets and the URL in parentheses. An optional title in quotes shows on hover."
+      },
+      "images": {
+        "title": "Images",
+        "desc": "Like a link with a leading !. The text in brackets becomes the image's alt text."
+      },
+      "inlineCode": {
+        "title": "Inline code",
+        "desc": "Wrap code in single backticks to show it in a monospace font."
+      },
+      "rule": {
+        "title": "Horizontal rule",
+        "desc": "Three or more hyphens on a line of their own draw a divider."
+      },
+      "escape": {
+        "title": "Escaping characters",
+        "desc": "Put a backslash before a character to show it literally instead of as formatting."
+      },
+      "strike": {
+        "title": "Strikethrough",
+        "desc": "Wrap text in two tildes to cross it out."
+      },
+      "tasks": {
+        "title": "Task lists",
+        "desc": "Add [ ] or [x] after a list marker to make a checklist."
+      },
+      "tables": {
+        "title": "Tables",
+        "desc": "Separate columns with pipes and the header row with hyphens. Colons set each column's alignment."
+      },
+      "codeBlock": {
+        "title": "Code blocks",
+        "desc": "Fence code with three backticks and name the language for syntax highlighting."
+      },
+      "footnotes": {
+        "title": "Footnotes",
+        "desc": "Mark a reference with [^1] and write the note anywhere in the document; notes are collected at the end."
+      },
+      "autolinks": {
+        "title": "Automatic links",
+        "desc": "Web addresses and email addresses become links without any extra syntax."
+      },
+      "math": {
+        "title": "Math (LaTeX)",
+        "desc": "Use $…$ for inline math and $$…$$ on their own lines for display equations, typeset with KaTeX."
+      },
+      "mermaid": {
+        "title": "Mermaid diagrams",
+        "desc": "A code block marked mermaid becomes a flowchart, sequence diagram, Gantt chart and more."
+      },
+      "html": {
+        "title": "Inline HTML",
+        "desc": "Raw HTML fills the gaps Markdown has no syntax for, such as keyboard keys or collapsible sections."
+      }
+    }
   }
 }

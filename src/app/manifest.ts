@@ -20,8 +20,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "any",
-    background_color: "#0a0c16",
-    theme_color: "#6d5efc",
+    background_color: "#f4f3ef",
+    theme_color: "#0b6b5d",
     categories: ["productivity", "utilities"],
     lang: "en",
     dir: "ltr",
@@ -44,6 +44,11 @@ export default function manifest(): MetadataRoute.Manifest {
         name: "New document",
         short_name: "New",
         url: "/en/editor",
+      },
+      {
+        name: "Markdown cheat sheet",
+        short_name: "Cheat sheet",
+        url: "/en/markdown-cheat-sheet",
       },
     ],
   };

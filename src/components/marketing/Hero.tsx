@@ -1,173 +1,98 @@
-"use client";
-
-import { Box, Button, Chip, Container, Stack, Typography } from "@mui/material";
-import { motion } from "motion/react";
+import { Box, Container, Stack, Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
-import AutoAwesomeRounded from "@mui/icons-material/AutoAwesomeRounded";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import CheckCircleRounded from "@mui/icons-material/CheckCircleRounded";
-import { Link } from "@/i18n/navigation";
-import { siteConfig } from "@/lib/config";
-import { brandGradient, radii } from "@/theme/theme";
-import EditorShowcase from "./EditorShowcase";
+import ButtonLink from "@/components/ui/ButtonLink";
+import { fontMono } from "@/theme/theme";
+import OpenFileButton from "./OpenFileButton";
+import Specimen from "./Specimen";
 
-const MotionBox = motion.create(Box);
-
+/**
+ * Server Component. The headline is the LCP element, so it renders fully
+ * visible in the first HTML response — no entrance animation that would hold
+ * it at opacity 0 until JavaScript hydrates.
+ */
 export default function Hero() {
   const t = useTranslations("home");
+  const te = useTranslations("editor");
 
-  const trust = [t("trustOffline"), t("trustNoAccount"), t("trustPrivate")];
+  const facts = [t("factLicense"), t("factNoAccount"), t("factPrivate"), t("factLanguages")];
 
   return (
-    <Box sx={{ position: "relative", overflow: "hidden", pt: { xs: 6, md: 9 }, pb: { xs: 6, md: 10 } }}>
-      {/* Ambient gradient blobs */}
-      <Box
-        aria-hidden
+    <Box
+      component="section"
+      aria-labelledby="hero-title"
+      sx={{ borderBottom: "1px solid", borderColor: "divider" }}
+    >
+      <Container
+        maxWidth="lg"
         sx={{
-          position: "absolute",
-          top: -160,
-          insetInlineStart: "-10%",
-          width: 520,
-          height: 520,
-          background: "radial-gradient(circle at center, rgba(109,94,252,0.28), transparent 62%)",
-          filter: "blur(20px)",
-          pointerEvents: "none",
+          py: { xs: 6, md: 10 },
+          display: "grid",
+          gap: { xs: 6, md: 7 },
+          gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1.05fr) minmax(0, 1fr)" },
+          alignItems: "center",
         }}
-      />
-      <Box
-        aria-hidden
-        sx={{
-          position: "absolute",
-          top: 40,
-          insetInlineEnd: "-8%",
-          width: 460,
-          height: 460,
-          background: "radial-gradient(circle at center, rgba(34,211,238,0.22), transparent 62%)",
-          filter: "blur(20px)",
-          pointerEvents: "none",
-        }}
-      />
-
-      <Container maxWidth="lg" sx={{ position: "relative" }}>
-        <Stack spacing={3} sx={{ alignItems: "center", textAlign: "center" }}>
-          <MotionBox
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+      >
+        <Box>
+          <Typography variant="overline" component="p" sx={{ color: "primary.main", mb: 2.5 }}>
+            {t("heroEyebrow")}
+          </Typography>
+          <Typography
+            id="hero-title"
+            variant="h1"
+            sx={{ fontSize: { xs: "2.55rem", sm: "3.3rem", md: "3.9rem" } }}
           >
-            <Chip
-              icon={<AutoAwesomeRounded />}
-              label={t("badge")}
-              sx={{
-                px: 1,
-                fontWeight: 600,
-                borderRadius: `${radii.chip}px`,
-                border: "1px solid",
-                borderColor: "divider",
-                bgcolor: "background.paper",
-              }}
-            />
-          </MotionBox>
-
-          <MotionBox
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.06 }}
-            sx={{ maxWidth: 860 }}
+            {t("heroTitleTop")} <span className="md-mark">{t("heroTitleHighlight")}</span>
+          </Typography>
+          <Typography
+            sx={{ mt: 3, maxWidth: 560, color: "text.secondary", fontSize: { xs: "1.05rem", md: "1.14rem" } }}
           >
-            <Typography
-              variant="h1"
-              sx={{ fontSize: { xs: "2.5rem", sm: "3.4rem", md: "4.1rem" } }}
+            {t("heroSubtitle")}
+          </Typography>
+
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 4 }}>
+            <ButtonLink
+              href="/editor"
+              variant="contained"
+              size="large"
+              endIcon={<ArrowForwardRounded className="md-flip-rtl" />}
             >
-              {t("heroTitleTop")}{" "}
-              <Box
-                component="span"
-                sx={{
-                  background: brandGradient,
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                {t("heroTitleHighlight")}
-              </Box>
-            </Typography>
-          </MotionBox>
+              {t("ctaPrimary")}
+            </ButtonLink>
+            <OpenFileButton label={t("ctaOpenFile")} errorLabel={te("importError")} />
+          </Stack>
 
-          <MotionBox
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.12 }}
-            sx={{ maxWidth: 680 }}
+          <Box
+            component="ul"
+            sx={{
+              listStyle: "none",
+              p: 0,
+              m: 0,
+              mt: 4,
+              display: "flex",
+              flexWrap: "wrap",
+              rowGap: 0.75,
+              fontFamily: fontMono,
+              fontSize: "0.78rem",
+              color: "text.secondary",
+              "& li:not(:last-of-type)::after": {
+                content: '"·"',
+                mx: 1.25,
+                color: "text.disabled",
+              },
+            }}
           >
-            <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 400 }}>
-              {t("heroSubtitle")}
-            </Typography>
-          </MotionBox>
+            {facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </Box>
+        </Box>
 
-          <MotionBox
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.18 }}
-          >
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-              <Button
-                component={Link}
-                href="/editor"
-                variant="contained"
-                size="large"
-                endIcon={<ArrowForwardRounded />}
-                sx={{ background: brandGradient, px: 3.5 }}
-              >
-                {t("ctaPrimary")}
-              </Button>
-              <Button
-                component="a"
-                href={siteConfig.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outlined"
-                size="large"
-                color="inherit"
-                startIcon={<GitHubIcon />}
-                sx={{ borderColor: "divider" }}
-              >
-                {t("ctaSecondary")}
-              </Button>
-            </Stack>
-          </MotionBox>
-
-          <MotionBox
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.26 }}
-          >
-            <Stack
-              direction="row"
-              spacing={{ xs: 2, sm: 3 }}
-              sx={{ flexWrap: "wrap", justifyContent: "center", rowGap: 1 }}
-            >
-              {trust.map((item) => (
-                <Stack key={item} direction="row" spacing={0.6} sx={{ alignItems: "center" }}>
-                  <CheckCircleRounded sx={{ fontSize: 18, color: "success.main" }} />
-                  <Typography variant="body2" color="text.secondary">
-                    {item}
-                  </Typography>
-                </Stack>
-              ))}
-            </Stack>
-          </MotionBox>
-        </Stack>
-
-        <MotionBox
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          sx={{ mt: { xs: 5, md: 7 } }}
-        >
-          <EditorShowcase />
-        </MotionBox>
+        <Specimen
+          sourceLabel={t("specimenSource")}
+          renderedLabel={t("specimenRendered")}
+          caption={t("specimenCaption")}
+        />
       </Container>
     </Box>
   );
